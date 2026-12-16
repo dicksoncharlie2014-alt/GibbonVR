@@ -81,6 +81,21 @@
     <a-box class="clickable action" data-action="shop" position="0 .35 .25" width="1.9" height=".35" depth=".12" color="#b17b28"></a-box>
     <a-text value="BROWSE ITEMS" position="0 .35 .33" align="center" width="2.1" color="#fff"></a-text>
   </a-entity>
+  <!-- Rounded architectural trim and carved lodge details -->
+  <a-box position="0 .38 -8.78" width="19.2" height=".18" depth=".22" color="#b18454"></a-box>
+  <a-box position="-9.78 5 0" width=".18" height="9.6" depth="17.8" color="#b18454"></a-box>
+  <a-box position="9.78 5 0" width=".18" height="9.6" depth="17.8" color="#b18454"></a-box>
+  <a-cylinder position="-8 4.9 -8.68" radius=".09" height="9.1" color="#805332"></a-cylinder>
+  <a-cylinder position="-6 4.9 -8.68" radius=".09" height="9.1" color="#805332"></a-cylinder>
+  <a-cylinder position="-4 4.9 -8.68" radius=".09" height="9.1" color="#805332"></a-cylinder>
+  <a-cylinder position="-2 4.9 -8.68" radius=".09" height="9.1" color="#805332"></a-cylinder>
+  <a-cylinder position="0 4.9 -8.68" radius=".09" height="9.1" color="#805332"></a-cylinder>
+  <a-cylinder position="2 4.9 -8.68" radius=".09" height="9.1" color="#805332"></a-cylinder>
+  <a-cylinder position="4 4.9 -8.68" radius=".09" height="9.1" color="#805332"></a-cylinder>
+  <a-cylinder position="6 4.9 -8.68" radius=".09" height="9.1" color="#805332"></a-cylinder>
+  <a-cylinder position="8 4.9 -8.68" radius=".09" height="9.1" color="#805332"></a-cylinder>
+  <a-torus position="0 .34 0" rotation="-90 0 0" radius="2.05" radius-tubular=".035" color="#e7d6a7"></a-torus>
+  <a-torus position="0 .35 0" rotation="-90 0 0" radius="1.72" radius-tubular=".025" color="#f0c66e"></a-torus>
   <!-- Central spawn rug -->
   <a-cylinder position="0 .16 0" radius="2.25" height=".12" color="#9c2935"></a-cylinder>
   <a-cylinder position="0 .23 0" radius="1.95" height=".035" color="#e7d6a7"></a-cylinder>
@@ -144,6 +159,21 @@
   <a-cylinder position="5.5 .42 1.8" radius=".48" height=".12" color="#74452b"></a-cylinder>
   <a-cylinder position="5.5 .2 1.8" radius=".08" height=".4" color="#51331f"></a-cylinder>
   <a-sphere position="5.5 .88 1.8" radius=".22" color="#ffd77a" emissive="#b47b28"></a-sphere>
+  <!-- Rounded lounge details, cushions and side tables -->
+  <a-entity position="-3.8 0 1.8" rotation="0 25 0">
+    <a-box position="0 .91 .02" width="2.22" height=".18" depth=".56" color="#bd5650"></a-box>
+    <a-sphere position="-.72 1.02 .02" radius=".22" scale="1 .38 1" color="#e4b7a0"></a-sphere>
+    <a-sphere position=".72 1.02 .02" radius=".22" scale="1 .38 1" color="#e4b7a0"></a-sphere>
+  </a-entity>
+  <a-entity position="3.8 0 1.8" rotation="0 -25 0">
+    <a-box position="0 .91 .02" width="2.22" height=".18" depth=".56" color="#bd5650"></a-box>
+    <a-sphere position="-.72 1.02 .02" radius=".22" scale="1 .38 1" color="#e4b7a0"></a-sphere>
+    <a-sphere position=".72 1.02 .02" radius=".22" scale="1 .38 1" color="#e4b7a0"></a-sphere>
+  </a-entity>
+  <a-cylinder position="-5.55 .48 1.9" radius=".38" height=".12" color="#b18454"></a-cylinder>
+  <a-cylinder position="5.55 .48 1.9" radius=".38" height=".12" color="#b18454"></a-cylinder>
+  <a-torus position="-5.55 .57 1.9" rotation="90 0 0" radius=".27" radius-tubular=".025" color="#e7c98c"></a-torus>
+  <a-torus position="5.55 .57 1.9" rotation="90 0 0" radius=".27" radius-tubular=".025" color="#e7c98c"></a-torus>
   <!-- Wreaths and garlands -->
   <a-torus position="0 5.8 -8.55" radius="1.05" radius-tubular=".12" color="#287b46"></a-torus>
   <a-sphere position="-.55 5.15 -8.4" radius=".13" color="#d73a45"></a-sphere><a-sphere position=".55 5.15 -8.4" radius=".13" color="#d73a45"></a-sphere>
@@ -165,12 +195,12 @@
   <a-sphere position="4.6 8.25 -8.1" radius=".13" color="#5aa9dc" emissive="#235d83"></a-sphere>
   <!-- Snow outside-style particles inside the lodge for festive atmosphere -->
   <a-entity id="snow"></a-entity>
-  <a-entity position="0 0 0">
-    <a-camera id="camera" position="0 1.6 5.5" wasd-controls="acceleration: 25" look-controls>
+  <a-entity id="playerRig" position="0 0 0" hand-locomotion>
+    <a-camera id="camera" position="0 1.72 5.5" wasd-controls="acceleration: 25" look-controls>
       <a-cursor color="#fff" fuse="false" raycaster="objects: .clickable"></a-cursor>
     </a-camera>
-    <a-entity id="leftHand" hand-controls="hand: left" laser-controls="hand: left" cursor="rayOrigin: entity; fuse: false" raycaster="objects: .clickable"></a-entity>
-    <a-entity id="rightHand" hand-controls="hand: right" laser-controls="hand: right" cursor="rayOrigin: entity; fuse: false" raycaster="objects: .clickable"></a-entity>
+    <a-entity id="leftHand" laser-controls="hand: left" raycaster="objects: .clickable; far: 14; showLine: true; lineColor: #7dffdf; lineOpacity: 0.9" hand-push="side: left"></a-entity>
+    <a-entity id="rightHand" laser-controls="hand: right" raycaster="objects: .clickable; far: 14; showLine: true; lineColor: #7dffdf; lineOpacity: 0.9" hand-push="side: right"></a-entity>
   </a-entity>
   <a-light type="ambient" color="#d9f2e4" intensity="1.25"></a-light>
   <a-light type="point" position="0 7 0" color="#ffdba0" intensity="1.1" distance="18"></a-light>
@@ -178,6 +208,25 @@
 </a-scene>
 <script>
 const scene=document.querySelector('a-scene'),status=document.querySelector('#status');
+
+// Thumbstick locomotion plus palm-push locomotion: push against the floor with either controller.
+AFRAME.registerComponent('hand-locomotion',{
+  init(){this.rig=this.el;this.last={};this.onStick=e=>{const d=e.detail||{},cam=document.querySelector('#camera');if(!cam)return;
+    const yaw=cam.object3D.rotation.y, speed=.11, x=d.x||0, y=d.y||0;
+    const dx=(-Math.sin(yaw)*y+Math.cos(yaw)*x)*speed, dz=(-Math.cos(yaw)*y-Math.sin(yaw)*x)*speed;
+    this.rig.object3D.position.x+=dx;this.rig.object3D.position.z+=dz;
+  };
+  ['leftHand','rightHand'].forEach(id=>{const h=document.querySelector('#'+id);if(h)h.addEventListener('thumbstickmoved',this.onStick);});
+  },
+  tick(){['leftHand','rightHand'].forEach(id=>{const hand=document.querySelector('#'+id);if(!hand||!hand.object3D)return;
+    const p=hand.object3D.position, old=this.last[id];this.last[id]={x:p.x,y:p.y,z:p.z};
+    if(old&&p.y<.48){const dx=p.x-old.x,dz=p.z-old.z;
+      if(Math.hypot(dx,dz)>.002){this.rig.object3D.position.x-=dx*.92;this.rig.object3D.position.z-=dz*.92;}
+    }
+  });}
+});
+AFRAME.registerComponent('hand-push',{});
+
 const dialog=document.querySelector('#lobby-ui'),title=document.querySelector('#ui-title'),copy=document.querySelector('#ui-copy'),actions=document.querySelector('#ui-actions');
 let coins=1000,selectedCosmetics=[];
 const inventory=[{name:'Santa Hat',price:250},{name:'Golden Fur',price:500},{name:'Gift Box',price:150},{name:'Snowflake Trail',price:300}];
@@ -221,7 +270,7 @@ function addSnow(){
   root.appendChild(flake);
  }
 }
-scene.addEventListener('loaded',()=>{addSnow();status.textContent='Winter Lodge ready. Desktop: WASD + mouse. VR: aim at a station button and press trigger.';});
+scene.addEventListener('loaded',()=>{addSnow();status.textContent='Winter Lodge ready. Desktop: WASD + mouse. VR: use either thumbstick to walk, or push your controllers against the floor to scoot like a gibbon. Aim either hand's laser at a button and squeeze trigger.';});
 scene.addEventListener('enter-vr',()=>{status.textContent='Welcome to the GibbonVR Winter Lodge!';document.querySelector('#panel').style.opacity='.7';});
 scene.addEventListener('exit-vr',()=>{document.querySelector('#panel').style.opacity='1';});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();});
