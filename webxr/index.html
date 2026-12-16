@@ -30,6 +30,7 @@
 <div id="panel"><strong>🦍 GibbonVR — Winter Lodge</strong><p>Explore the lobby. Swing your tracked hands to move; you do not need to crouch or touch the floor. The thumbstick is available as a fallback. Touch physical screens and displays with your hands. This is a lobby prototype: multiplayer is not connected yet, so the leaderboard will stay empty rather than showing fake players.</p><button id="enter">Enter VR</button><p id="status">Loading lobby…</p></div>
 <div id="lobby-ui" role="dialog" aria-live="polite"><h2 id="ui-title">GibbonVR</h2><p id="ui-copy"></p><div class="actions" id="ui-actions"></div></div>
 <a-scene background="color: #10251d" renderer="antialias: true; colorManagement: true" vr-mode-ui="enabled: true">
+  <a-assets><a-asset-item id="mymoonkeAsset" src="assets/mymoonke.glb"></a-asset-item></a-assets>
   <a-sky color="#10251d"></a-sky>
   <!-- Warm lodge floor and walls -->
   <a-plane rotation="-90 0 0" width="20" height="20" color="#69452e" material="roughness:1"></a-plane>
@@ -457,18 +458,8 @@
 
   <a-entity id="snow"></a-entity>
   <a-entity id="playerRig" position="0 0 0" arm-swing-locomotion gibbon-avatar-arms>
-        <!-- Temporary MyMoonke-style preview; original FBX is not yet in the repository. -->
-    <a-entity id="gibbonAvatar">
-      <a-entity position="0 1.02 0">
-        <a-sphere radius=".255" scale=".78 1.35 .62" color="#9b704b"></a-sphere>
-        <a-sphere position="0 .57 -.015" radius=".235" scale="1.12 1.05 .92" color="#b8875c"></a-sphere>
-        <a-sphere position="-.105 .61 -.205" radius=".043" color="#fff5df"></a-sphere><a-sphere position=".105 .61 -.205" radius=".043" color="#fff5df"></a-sphere>
-        <a-sphere position="-.105 .61 -.242" radius=".021" color="#17120f"></a-sphere><a-sphere position=".105 .61 -.242" radius=".021" color="#17120f"></a-sphere>
-        <a-sphere position="0 .49 -.232" radius=".045" scale="1 .55 .6" color="#493326"></a-sphere>
-        <a-sphere position="-.245 .58 0" radius=".105" scale=".55 1 1" color="#9b704b"></a-sphere><a-sphere position=".245 .58 0" radius=".105" scale=".55 1 1" color="#9b704b"></a-sphere>
-      </a-entity>
-      <a-cylinder id="leftUpperArm" position="-.32 1.02 0" radius=".105" height=".7" color="#9b704b"></a-cylinder>
-      <a-cylinder id="rightUpperArm" position=".32 1.02 0" radius=".105" height=".7" color="#9b704b"></a-cylinder>
+        <!-- Actual uploaded MyMoonke FBX, converted to GLB by the repository workflow. -->
+    <a-entity id="mymoonkeAvatar" gltf-model="#mymoonkeAsset" position="0 0 0" rotation="0 180 0" scale="0.75 0.75 0.75"></a-entity>
     </a-entity>
     <a-camera id="camera" position="0 1.72 5.5" wasd-controls="acceleration: 25" look-controls>
       <a-cursor color="#fff" fuse="false" raycaster="objects: .clickable"></a-cursor>
