@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>GibbonVR — Christmas Lobby</title>
+  <title>GibbonVR — Winter Lodge</title>
   <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
   <style>
     html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071b13;font-family:system-ui,sans-serif}
@@ -309,6 +309,9 @@ function showRooms(){showPanel('ROOM COMPUTER','Choose a destination. Online roo
 function showComputer(){showPanel('LOBBY COMPUTER','A proper hub terminal: join a public room, enter a private code, change your fur colour, or check today’s quests.',[
  button('Find Public Room',()=>showPanel('PUBLIC ROOMS','The room browser will show open rooms and player counts when multiplayer is connected. This prototype has no live servers.',[button('Back',showComputer,true)])),
  button('Enter Private Code',()=>{const code=prompt('Enter your private room code');if(code&&code.trim())showPanel('PRIVATE ROOM CODE', 'Code entered: '+code.trim()+'. Room joining is not connected yet.',[button('Back',showComputer,true)]);}),
+ button('Party Up',showParty),
+ button('Game Modes',showModes),
+ button('Progress & Quests',showProgress),
  button('Choose Fur Colour',()=>showPanel('FUR COLOUR','Choose a colour for your gibbon. This is a lobby preview only.',[
  ...['Honey Gold','Forest Green','Ice Blue','Cocoa Brown','Berry Red'].map(colour=>button(colour,()=>showPanel('FUR UPDATED',colour+' selected for the local demo.',[button('Back',showComputer,true)]))),
  button('Back',showComputer,true)])),
@@ -317,9 +320,17 @@ function showComputer(){showPanel('LOBBY COMPUTER','A proper hub terminal: join 
 function showLeaderboard(){showPanel('ROOM LEADERBOARD','Players in this room • Levels are visible to everyone. Select a player to open social options.',[
  ...['JungleKing  •  Level 28','BananaBuddy  •  Level 21','SwingMaster  •  Level 17','SnowMonkey  •  Level 12'].map(player=>button(player,()=>showPanel(player,'Player options (demo only).',[button('Mute Player',()=>showPanel('PLAYER MUTED','Mute is a visual demo only; voice chat is not connected.',[button('Back',showLeaderboard,true)])),button('Report Player',()=>showPanel('REPORT PLAYER','Reporting will be connected when multiplayer moderation is implemented.',[button('Back',showLeaderboard,true)])),button('Back',showLeaderboard,true)]))),
  button('Close',closePanel,true)]);}
-function showModes(){showPanel('CHOOSE A GAME MODE','Choose a mode to preview. Starting a real match needs the game session system.',[
- ...['Regular','Mines','Just Chilling','Monsters','Sandbox'].map(mode=>button(mode,()=>showPanel(mode.toUpperCase(),'Selected '+mode+'. Matchmaking is not connected yet.',[button('Back',showModes,true),button('Close',closePanel,true)]))),
+function showModes(){showPanel('CHOOSE A GAME MODE','Pick the kind of session your group wants. These are selectable previews; matchmaking and round logic are not connected yet.',[
+ ...['Regular','Mines','Just Chilling','Monsters in the School','Be the Monster','Sandbox','Don’t Splash'].map(mode=>button(mode,()=>showPanel(mode.toUpperCase(),'Selected '+mode+'. GibbonVR will use original school-themed maps, objectives and creatures. Starting a live match is not connected yet.',[button('Back',showModes,true),button('Close',closePanel,true)]))),
  button('Close',closePanel,true)]);}
+function showParty(){showPanel('GIBBONVR PARTY','Create a group with friends and keep everyone together between rounds. Party invites and shared room joining are planned but not online yet.',[
+ button('Create Party',()=>showPanel('PARTY CREATED (DEMO)','Your local demo party is ready. Invite links, voice party and joining friends need multiplayer services.',[button('Back',showParty,true)])),
+ button('Join With Code',()=>{const code=prompt('Enter a party or room code');if(code&&code.trim())showPanel('CODE RECEIVED','Code '+code.trim()+' entered. Connecting to a party is not available in this prototype.',[button('Back',showParty,true)]);}),
+ button('Back',showComputer,true),button('Close',closePanel,true)]);}
+function showProgress(){showPanel('PLAYER PROGRESS','GibbonVR progression preview • Level 1 • 0 / 500 XP • 0 coins earned. Complete activities, explore school areas and play rounds to earn rewards. Nothing is saved yet.',[
+ button('Daily Quests',()=>showPanel('DAILY QUESTS','• Explore a new school room — 100 XP\\n• Finish a game round — 100 XP\\n• Play with a friend — 150 XP\\n• Visit the cosmetic cabin — 50 XP\\n\\nQuest tracking and rewards are demo text until player accounts are connected.',[button('Back',showProgress,true)])),
+ button('How Progress Works',()=>showPanel('EARN YOUR LEVEL','Earn XP from exploration, teamwork, completing rounds and daily challenges. Levels will unlock cosmetic rewards, titles and new goals. This is a planned progression system, not a live account.',[button('Back',showProgress,true)])),
+ button('Back',showComputer,true),button('Close',closePanel,true)]);}
 function showShop(){showPanel('WINTER COSMETICS','Walk around the shop, choose a display and try a cosmetic on your preview. Demo wallet: '+coins+' coins.',[
  ...inventory.map(item=>button(item.name+' — '+item.price+' coins',()=>{
    if(selectedCosmetics.includes(item.name)){showPanel(item.name,'Already in your demo collection.',[button('Back',showShop,true)]);return;}
