@@ -1,4 +1,5 @@
 name: Deploy GibbonVR WebXR demo
+# Keep each deployment in a fresh workflow run; rerunning a failed upload can leave duplicate Pages artifacts.
 
 on:
   push:
