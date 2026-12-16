@@ -456,12 +456,25 @@
   </a-entity>
 
   <a-entity id="snow"></a-entity>
-  <a-entity id="playerRig" position="0 0 0" arm-swing-locomotion>
+  <a-entity id="playerRig" position="0 0 0" arm-swing-locomotion gibbon-avatar-arms>
+        <!-- Temporary MyMoonke-style preview; original FBX is not yet in the repository. -->
+    <a-entity id="gibbonAvatar">
+      <a-entity position="0 1.02 0">
+        <a-sphere radius=".255" scale=".78 1.35 .62" color="#9b704b"></a-sphere>
+        <a-sphere position="0 .57 -.015" radius=".235" scale="1.12 1.05 .92" color="#b8875c"></a-sphere>
+        <a-sphere position="-.105 .61 -.205" radius=".043" color="#fff5df"></a-sphere><a-sphere position=".105 .61 -.205" radius=".043" color="#fff5df"></a-sphere>
+        <a-sphere position="-.105 .61 -.242" radius=".021" color="#17120f"></a-sphere><a-sphere position=".105 .61 -.242" radius=".021" color="#17120f"></a-sphere>
+        <a-sphere position="0 .49 -.232" radius=".045" scale="1 .55 .6" color="#493326"></a-sphere>
+        <a-sphere position="-.245 .58 0" radius=".105" scale=".55 1 1" color="#9b704b"></a-sphere><a-sphere position=".245 .58 0" radius=".105" scale=".55 1 1" color="#9b704b"></a-sphere>
+      </a-entity>
+      <a-cylinder id="leftUpperArm" position="-.32 1.02 0" radius=".105" height=".7" color="#9b704b"></a-cylinder>
+      <a-cylinder id="rightUpperArm" position=".32 1.02 0" radius=".105" height=".7" color="#9b704b"></a-cylinder>
+    </a-entity>
     <a-camera id="camera" position="0 1.72 5.5" wasd-controls="acceleration: 25" look-controls>
       <a-cursor color="#fff" fuse="false" raycaster="objects: .clickable"></a-cursor>
     </a-camera>
-    <a-entity id="leftHand" hand-controls="hand: left" raycaster="objects: .clickable; far: 2.2; showLine: false"></a-entity>
-    <a-entity id="rightHand" hand-controls="hand: right" raycaster="objects: .clickable; far: 2.2; showLine: false"></a-entity>
+    <a-entity id="leftHand" hand-controls="hand: left" raycaster="objects: .clickable; far: 2.2; showLine: false"><a-sphere radius=".105" color="#b8875c"></a-sphere><a-sphere position="-.055 -.015 -.075" radius=".043" color="#b8875c"></a-sphere><a-sphere position="0 -.015 -.09" radius=".043" color="#b8875c"></a-sphere><a-sphere position=".055 -.015 -.075" radius=".043" color="#b8875c"></a-sphere></a-entity>
+    <a-entity id="rightHand" hand-controls="hand: right" raycaster="objects: .clickable; far: 2.2; showLine: false"><a-sphere radius=".105" color="#b8875c"></a-sphere><a-sphere position="-.055 -.015 -.075" radius=".043" color="#b8875c"></a-sphere><a-sphere position="0 -.015 -.09" radius=".043" color="#b8875c"></a-sphere><a-sphere position=".055 -.015 -.075" radius=".043" color="#b8875c"></a-sphere></a-entity>
   </a-entity>
   <a-light type="ambient" color="#b8c9c0" intensity=".52"></a-light>
   <a-light type="point" position="0 6.5 0" color="#ffd39a" intensity=".82" distance="20"></a-light>
@@ -469,6 +482,17 @@
 </a-scene>
 <script>
 const scene=document.querySelector('a-scene'),status=document.querySelector('#status');
+
+AFRAME.registerComponent('gibbon-avatar-arms',{tick(){
+ const left=document.querySelector('#leftHand'),right=document.querySelector('#rightHand');
+ const setArm=(id,hand,side)=>{const arm=document.querySelector(id);if(!hand||!arm||!hand.object3D)return;
+ const shoulder=new THREE.Vector3(side*.24,1.35,0),target=hand.object3D.position.clone();
+ if(target.length()<.01)target.set(side*.55,1,-.35);
+ const mid=shoulder.clone().add(target).multiplyScalar(.5),delta=target.clone().sub(shoulder);
+ arm.object3D.position.copy(mid);arm.object3D.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.clone().normalize());arm.object3D.scale.y=Math.max(.25,delta.length()/.7);
+ };setArm('#leftUpperArm',left,-1);setArm('#rightUpperArm',right,1);
+}});
+
 
 // Reliable Quest locomotion: move with the LEFT thumbstick. No floor-touching or crouching required.
 // Hybrid locomotion: swing tracked hands at waist/chest height to move; thumbstick remains a fallback.
