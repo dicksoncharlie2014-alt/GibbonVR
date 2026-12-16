@@ -11,7 +11,7 @@ This roadmap separates prototype UI from real systems. Items are not complete me
 - [x] Empty leaderboard state (no fabricated players).
 - [x] Field Guide, local movement-speed setting and session statistics.
 - [x] Five-object Winter Hunt with a local demo reward.
-- [ ] Convert uploaded MyMoonke FBX to GLB and verify materials.
+- [x] Convert uploaded MyMoonke FBX to GLB and package the repository textures.\n- [ ] Verify avatar materials, proportions and appearance on a physical Quest.
 - [ ] Map tracked hand/controller poses to the avatar rig.
 - [ ] Verify all interactions and comfort on a physical Meta Quest.
 
