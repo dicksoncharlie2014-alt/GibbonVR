@@ -552,7 +552,35 @@ function showPlayerSettings(){showPanel('PLAYER SETTINGS','Movement speed: '+GIB
  button('Back',showComputer,true),button('Close',closePanel,true)]);}
 function showSessionStats(){const seconds=Math.max(0,Math.floor((performance.now()-sessionStarted)/1000));const mins=Math.floor(seconds/60),secs=seconds%60;showPanel('SESSION STATS','This visit: '+mins+'m '+secs+'s\\nHand-push movement events: '+handPushes+'\\nApproximate movement distance: '+sessionDistance.toFixed(1)+'m\\n\\nStats are stored for this open session only. They are not uploaded.',[button('Refresh',showSessionStats),button('Back',showComputer,true),button('Close',closePanel,true)]);}
 function applyFurColour(hex){const avatar=document.querySelector('#mymoonkeAvatar');if(!avatar)return;const apply=()=>{const root=avatar.getObject3D('mesh');if(!root)return;root.traverse(node=>{if(node.isMesh&&node.material){const mats=Array.isArray(node.material)?node.material:[node.material];mats.forEach(mat=>{if(mat.color)mat.color.set(hex);});}});};if(avatar.getObject3D('mesh'))apply();else avatar.addEventListener('model-loaded',apply,{once:true});}
-let coins=1000,selectedCosmetics=[];\nlet winterHuntFound=0,winterHuntRewarded=false;\nfunction addWinterHunt(){\n const sceneRoot=document.querySelector('a-scene');\n const positions=[[-4.2,1.15,-1.8],[3.6,2.1,-3.4],[-7.2,2.7,1.4],[6.8,1.25,2.7],[0,3.2,-7.5]];\n positions.forEach((p,index)=>{const crystal=document.createElement('a-octahedron');crystal.setAttribute('position',p.join(' '));crystal.setAttribute('radius','.22');crystal.setAttribute('color','#9de9f5');crystal.setAttribute('material','emissive:#55cde5; emissiveIntensity:1.1; metalness:.25; roughness:.22');crystal.setAttribute('animation','property: rotation; to: 0 360 0; dur: '+(4200+index*350)+'; easing: linear; loop: true');crystal.setAttribute('class','clickable');crystal.setAttribute('data-hunt-id',String(index));crystal.addEventListener('click',()=>{if(crystal.dataset.found==='yes')return;crystal.dataset.found='yes';crystal.setAttribute('visible','false');winterHuntFound++;showPanel('SNOWFLAKE FOUND!',winterHuntFound+' / 5 winter crystals found. '+(5-winterHuntFound)+' left in the lodge.',[button('Keep Exploring',closePanel)]);if(winterHuntFound===5&&!winterHuntRewarded){winterHuntRewarded=true;coins+=100;showPanel('WINTER HUNT COMPLETE!','You found all five crystals. +100 demo coins! Your coin balance is local to this browser and is not an online currency.',[button('Visit Cosmetic Cabin',showShop),button('Close',closePanel,true)]);}});sceneRoot.appendChild(crystal);});\n}
+let coins=1000,selectedCosmetics=[];
+let winterHuntFound=0,winterHuntRewarded=false;
+function addWinterHunt(){
+ const sceneRoot=document.querySelector('a-scene');
+ const positions=[[-4.2,1.15,-1.8],[3.6,2.1,-3.4],[-7.2,2.7,1.4],[6.8,1.25,2.7],[0,3.2,-7.5]];
+ positions.forEach((p,index)=>{
+  const crystal=document.createElement('a-octahedron');
+  crystal.setAttribute('position',p.join(' '));
+  crystal.setAttribute('radius','.22');
+  crystal.setAttribute('color','#9de9f5');
+  crystal.setAttribute('material','emissive:#55cde5; emissiveIntensity:1.1; metalness:.25; roughness:.22');
+  crystal.setAttribute('animation','property: rotation; to: 0 360 0; dur: '+(4200+index*350)+'; easing: linear; loop: true');
+  crystal.setAttribute('class','clickable');
+  crystal.setAttribute('data-hunt-id',String(index));
+  crystal.addEventListener('click',()=>{
+   if(crystal.dataset.found==='yes')return;
+   crystal.dataset.found='yes';
+   crystal.setAttribute('visible','false');
+   winterHuntFound++;
+   showPanel('SNOWFLAKE FOUND!',winterHuntFound+' / 5 winter crystals found. '+(5-winterHuntFound)+' left in the lodge.',[button('Keep Exploring',closePanel)]);
+   if(winterHuntFound===5&&!winterHuntRewarded){
+    winterHuntRewarded=true;
+    coins+=100;
+    showPanel('WINTER HUNT COMPLETE!','You found all five crystals. +100 demo coins! Your coin balance is local to this browser and is not an online currency.',[button('Visit Cosmetic Cabin',showShop),button('Close',closePanel,true)]);
+   }
+  });
+  sceneRoot.appendChild(crystal);
+ });
+}
 const inventory=[{name:'Santa Hat',price:250},{name:'Golden Fur',price:500},{name:'Gift Box',price:150},{name:'Snowflake Trail',price:300}];
 function showPanel(heading,body,buttons=[]){
  title.textContent=heading;copy.textContent=body;actions.replaceChildren();
