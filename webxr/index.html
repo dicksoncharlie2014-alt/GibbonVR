@@ -67,19 +67,66 @@
     <a-text value="1.  JungleKing       125 wins\n2.  BananaBuddy    98 wins\n3.  SwingMaster    76 wins\n4.  LittleGibbon      54 wins\n5.  SnowMonkey    42 wins" position="-1.65 .35 .16" width="4.2" line-height="58" color="#e8f5e9"></a-text>
     <a-text value="DEMO SCORES • NOT LIVE" position="0 -1.25 .16" align="center" width="2.8" color="#a9c8b5"></a-text>
   </a-entity>
-  <!-- SHOP right -->
-  <a-entity position="5 0 -4" rotation="0 -18 0">
-    <a-box position="0 1.45 0" width="2.7" height="2.8" depth=".25" color="#75452c"></a-box>
-    <a-plane position="0 1.45 .14" width="2.48" height="2.58" color="#173a30"></a-plane>
-    <a-text value="WINTER SHOP" position="0 2.55 .17" align="center" width="3.6" color="#ffe8a8"></a-text>
-    <a-text value="COSMETICS" position="0 2.22 .17" align="center" width="2.5" color="#d6f4dc"></a-text>
-    <a-box position="-.72 1.48 .24" width=".48" height=".48" depth=".25" color="#c62e38"></a-box>
-    <a-cone position="-.72 1.88 .24" radius-bottom=".27" radius-top="0" height=".55" color="#d7e9ed"></a-cone>
-    <a-sphere position="0 1.55 .24" radius=".28" color="#e3b43e"></a-sphere>
-    <a-box position=".72 1.53 .24" width=".48" height=".48" depth=".25" color="#3b9a65"></a-box>
-    <a-text value="Santa hat  •  250\nGolden fur  •  500\nGift box  •  150" position="0 .92 .18" align="center" width="3.1" color="#fff"></a-text>
-    <a-box class="clickable action" data-action="shop" position="0 .35 .25" width="1.9" height=".35" depth=".12" color="#b17b28"></a-box>
-    <a-text value="BROWSE ITEMS" position="0 .35 .33" align="center" width="2.1" color="#fff"></a-text>
+  <!-- WALK-IN COSMETICS SHOP: enter the room and browse physical display stands -->
+  <a-entity id="cosmetics-shop">
+    <a-plane position="6.9 .035 -4.1" rotation="-90 0 0" width="5.8" height="8.8" color="#b8a58a"></a-plane>
+    <a-box position="6.9 2.5 -8.45" width="5.8" height="5" depth=".22" color="#d6c9b4"></a-box>
+    <a-box position="4.02 2.5 -4.1" width=".18" height="5" depth="8.7" color="#8a6548"></a-box>
+    <a-box position="9.78 2.5 -4.1" width=".18" height="5" depth="8.7" color="#8a6548"></a-box>
+    <a-box position="6.9 4.95 -4.1" width="5.8" height=".18" depth="8.7" color="#8a6548"></a-box>
+    <a-box position="6.9 0.18 -4.1" width="5.8" height=".25" depth="8.7" color="#8a6548"></a-box>
+    <a-box position="6.9 4.25 -8.28" width="4.2" height="1.05" depth=".16" color="#70452f"></a-box>
+    <a-text value="THE COSMETIC CABIN" position="6.9 4.48 -8.17" align="center" width="5.2" color="#ffe7b2"></a-text>
+    <a-text value="BROWSE  •  TRY ON  •  COLLECT" position="6.9 4.05 -8.16" align="center" width="3.7" color="#e5f4e8"></a-text>
+    <!-- left-hand display shelving -->
+    <a-box position="4.55 1.05 -5.8" width=".72" height=".16" depth="3.7" color="#765039"></a-box>
+    <a-box position="4.55 2.0 -5.8" width=".72" height=".14" depth="3.7" color="#765039"></a-box>
+    <a-box position="4.55 .58 -5.8" width=".12" height="1.1" depth=".12" color="#4d3325"></a-box>
+    <a-box position="4.55 1.55 -5.8" width=".12" height="1.1" depth=".12" color="#4d3325"></a-box>
+    <a-box position="4.55 .58 -4.15" width=".12" height="1.1" depth=".12" color="#4d3325"></a-box>
+    <a-box position="4.55 1.55 -4.15" width=".12" height="1.1" depth=".12" color="#4d3325"></a-box>
+    <!-- right-hand display shelving -->
+    <a-box position="9.25 1.05 -5.8" width=".72" height=".16" depth="3.7" color="#765039"></a-box>
+    <a-box position="9.25 2.0 -5.8" width=".72" height=".14" depth="3.7" color="#765039"></a-box>
+    <a-box position="9.25 .58 -5.8" width=".12" height="1.1" depth=".12" color="#4d3325"></a-box>
+    <a-box position="9.25 1.55 -5.8" width=".12" height="1.1" depth=".12" color="#4d3325"></a-box>
+    <a-box position="9.25 .58 -4.15" width=".12" height="1.1" depth=".12" color="#4d3325"></a-box>
+    <a-box position="9.25 1.55 -4.15" width=".12" height="1.1" depth=".12" color="#4d3325"></a-box>
+    <!-- featured cosmetic pedestals -->
+    <a-cylinder position="6.0 .43 -6.55" radius=".48" height=".72" color="#d4c6ac"></a-cylinder>
+    <a-cylinder position="6.0 .82 -6.55" radius=".5" height=".08" color="#f0dfbb"></a-cylinder>
+    <a-cone position="6.0 1.3 -6.55" radius-bottom=".28" radius-top=".025" height=".58" color="#d9e8eb"></a-cone>
+    <a-sphere position="6.0 1.64 -6.55" radius=".09" color="#c72f3d"></a-sphere>
+    <a-text value="SANTA HAT" position="6.0 1.88 -6.55" align="center" width="1.7" color="#fff4d9"></a-text>
+    <a-cylinder position="7.8 .43 -6.55" radius=".48" height=".72" color="#d4c6ac"></a-cylinder>
+    <a-cylinder position="7.8 .82 -6.55" radius=".5" height=".08" color="#f0dfbb"></a-cylinder>
+    <a-sphere position="7.8 1.35 -6.55" radius=".34" color="#d8ad42"></a-sphere>
+    <a-text value="GOLD FUR" position="7.8 1.88 -6.55" align="center" width="1.7" color="#fff4d9"></a-text>
+    <a-cylinder position="6.9 .42 -3.95" radius=".48" height=".7" color="#d4c6ac"></a-cylinder>
+    <a-cylinder position="6.9 .8 -3.95" radius=".5" height=".08" color="#f0dfbb"></a-cylinder>
+    <a-box position="6.9 1.16 -3.95" width=".48" height=".48" depth=".48" color="#328b58"></a-box>
+    <a-box position="6.9 1.42 -3.95" width=".12" height=".08" depth=".52" color="#e5c66c"></a-box>
+    <a-text value="GIFT BACKPACK" position="6.9 1.78 -3.95" align="center" width="1.9" color="#fff4d9"></a-text>
+    <!-- try-on mirror and player preview -->
+    <a-box position="8.75 1.85 -2.0" width=".12" height="2.65" depth="1.55" color="#8b6748"></a-box>
+    <a-plane position="8.675 1.85 -2.0" rotation="0 90 0" width="1.35" height="2.42" color="#9bc5cc" material="metalness:.55; roughness:.15; opacity:.82; transparent:true"></a-plane>
+    <a-text value="TRY-ON MIRROR" position="8.6 3.35 -2.0" rotation="0 90 0" align="center" width="2.3" color="#fff0c7"></a-text>
+    <a-entity position="7.45 0 -1.9">
+      <a-cylinder position="0 .16 0" radius=".62" height=".28" color="#b38b55"></a-cylinder>
+      <a-sphere position="0 1.3 0" radius=".43" color="#a66d45"></a-sphere>
+      <a-sphere position="0 2.05 0" radius=".48" scale="1.0 1.12 .8" color="#a66d45"></a-sphere>
+      <a-sphere position="-.18 2.42 .08" radius=".12" color="#3b2a20"></a-sphere>
+      <a-sphere position=".18 2.42 .08" radius=".12" color="#3b2a20"></a-sphere>
+      <a-sphere position="-.53 1.62 0" radius=".22" scale=".8 1.8 .8" color="#a66d45"></a-sphere>
+      <a-sphere position=".53 1.62 0" radius=".22" scale=".8 1.8 .8" color="#a66d45"></a-sphere>
+      <a-cone position="0 2.68 0" radius-bottom=".3" radius-top=".02" height=".62" color="#c72f3d"></a-cone>
+      <a-text value="PREVIEW" position="0 .52 .64" align="center" width="1.7" color="#fff4d9"></a-text>
+    </a-entity>
+    <!-- touch-to-select display plaques, no visible beams or pointers -->
+    <a-box class="clickable action" data-action="item-santa" position="5.0 .98 -6.55" width=".18" height=".34" depth=".38" color="#b58a4d"></a-box>
+    <a-box class="clickable action" data-action="item-gold" position="8.75 .98 -6.55" width=".18" height=".34" depth=".38" color="#b58a4d"></a-box>
+    <a-box class="clickable action" data-action="item-gift" position="6.9 .98 -3.3" width=".5" height=".18" depth=".18" color="#b58a4d"></a-box>
+    <a-text value="WALK AROUND AND PICK A DISPLAY TO TRY IT" position="6.9 .28 -1.05" align="center" width="4.2" color="#fff0c7"></a-text>
   </a-entity>
   <!-- Rounded architectural trim and carved lodge details -->
   <a-box position="0 .38 -8.78" width="19.2" height=".18" depth=".22" color="#b18454"></a-box>
@@ -199,8 +246,8 @@
     <a-camera id="camera" position="0 1.72 5.5" wasd-controls="acceleration: 25" look-controls>
       <a-cursor color="#fff" fuse="false" raycaster="objects: .clickable"></a-cursor>
     </a-camera>
-    <a-entity id="leftHand" laser-controls="hand: left" raycaster="objects: .clickable; far: 14; showLine: true; lineColor: #7dffdf; lineOpacity: 0.9" hand-push="side: left"></a-entity>
-    <a-entity id="rightHand" laser-controls="hand: right" raycaster="objects: .clickable; far: 14; showLine: true; lineColor: #7dffdf; lineOpacity: 0.9" hand-push="side: right"></a-entity>
+    <a-entity id="leftHand" hand-controls="hand: left" raycaster="objects: .clickable; far: 2.2; showLine: false" hand-push="side: left"></a-entity>
+    <a-entity id="rightHand" hand-controls="hand: right" raycaster="objects: .clickable; far: 2.2; showLine: false" hand-push="side: right"></a-entity>
   </a-entity>
   <a-light type="ambient" color="#d9f2e4" intensity="1.25"></a-light>
   <a-light type="point" position="0 7 0" color="#ffdba0" intensity="1.1" distance="18"></a-light>
@@ -244,7 +291,7 @@ function showRooms(){showPanel('ROOM COMPUTER','Choose a destination. Online roo
 function showModes(){showPanel('CHOOSE A GAME MODE','Choose a mode to preview. Starting a real match needs the game session system.',[
  ...['Regular','Mines','Just Chilling','Monsters','Sandbox'].map(mode=>button(mode,()=>showPanel(mode.toUpperCase(),'Selected '+mode+'. Matchmaking is not connected yet.',[button('Back',showModes,true),button('Close',closePanel,true)]))),
  button('Close',closePanel,true)]);}
-function showShop(){showPanel('WINTER COSMETICS','Demo wallet: '+coins+' coins. These are local prototype selections only; nothing is charged or saved online.',[
+function showShop(){showPanel('WINTER COSMETICS','Walk around the shop, choose a display and try a cosmetic on your preview. Demo wallet: '+coins+' coins.',[
  ...inventory.map(item=>button(item.name+' — '+item.price+' coins',()=>{
    if(selectedCosmetics.includes(item.name)){showPanel(item.name,'Already in your demo collection.',[button('Back',showShop,true)]);return;}
    if(coins<item.price){showPanel('NOT ENOUGH COINS','You need '+(item.price-coins)+' more coins.',[button('Back',showShop,true)]);return;}
@@ -252,7 +299,11 @@ function showShop(){showPanel('WINTER COSMETICS','Demo wallet: '+coins+' coins. 
    showPanel('ADDED TO DEMO COLLECTION',item.name+' selected. Demo balance: '+coins+' coins.',[button('Back to Shop',showShop,true),button('Close',closePanel,true)]);
  })),
  button('Close',closePanel,true)]);}
-function actionFor(el){const action=el&&el.getAttribute('data-action');if(action==='rooms')showRooms();if(action==='modes')showModes();if(action==='shop')showShop();}
+function showTryOn(name,price){showPanel('TRY ON: '+name,'Preview this cosmetic on your gibbon. Demo wallet: '+coins+' coins.',[
+ button('Try it on',()=>showPanel('LOOKING GOOD!','Your preview is wearing '+name+'. This is a local visual demo; saving an outfit is not connected.',[button('Back to Shop',showShop,true)])),
+ button('Buy — '+price+' coins',()=>{if(coins<price){showPanel('NOT ENOUGH COINS','You need '+(price-coins)+' more coins.',[button('Back',showShop,true)]);return;}coins-=price;selectedCosmetics.push(name);showPanel('COSMETIC COLLECTED',name+' added to your demo collection. Balance: '+coins+' coins.',[button('Back to Shop',showShop,true)]);}),
+ button('Back to Shop',showShop,true)]);}
+function actionFor(el){const action=el&&el.getAttribute('data-action');if(action==='rooms')showRooms();if(action==='modes')showModes();if(action==='shop')showShop();if(action==='item-santa')showTryOn('Santa Hat',250);if(action==='item-gold')showTryOn('Golden Fur',500);if(action==='item-gift')showTryOn('Gift Backpack',150);}
 document.querySelectorAll('.action').forEach(el=>el.addEventListener('click',()=>actionFor(el)));
 document.querySelector('#enter').addEventListener('click',async()=>{
  try{if(!navigator.xr){status.textContent='WebXR is unavailable here. Open this page in a compatible headset browser.';return;}
@@ -270,7 +321,7 @@ function addSnow(){
   root.appendChild(flake);
  }
 }
-scene.addEventListener('loaded',()=>{addSnow();status.textContent='Winter Lodge ready. Desktop: WASD + mouse. VR: use either thumbstick to walk, or push your controllers against the floor to scoot like a gibbon. Aim either hand's laser at a button and squeeze trigger.';});
+scene.addEventListener('loaded',()=>{addSnow();status.textContent='Winter Lodge ready. Desktop: WASD + mouse. VR: use either thumbstick to walk, or push your controllers against the floor to scoot like a gibbon. Reach out and touch a display or button with your hand and squeeze trigger.';});
 scene.addEventListener('enter-vr',()=>{status.textContent='Welcome to the GibbonVR Winter Lodge!';document.querySelector('#panel').style.opacity='.7';});
 scene.addEventListener('exit-vr',()=>{document.querySelector('#panel').style.opacity='1';});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();});
