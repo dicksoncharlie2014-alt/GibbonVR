@@ -23,7 +23,7 @@ Open the link in the Meta Quest Browser and select **Enter VR**. Desktop fallbac
 
 The following are **not implemented as live online services**: multiplayer rooms, party invites, matchmaking, voice chat, player accounts, cross-device cosmetics/inventory, server currency, saved XP/quests, moderation/reporting, and real leaderboard data. Game modes are menu previews, not complete rounds or maps. Local demo coins and purchases have no real value.
 
-The uploaded MyMoonke FBX is in the Unity project. A GitHub Actions job is being used to convert it to GLB for WebXR; until that conversion succeeds and the GLB is deployed, do not assume the avatar is visible in the browser build. The WebXR avatar rig is not yet mapped to tracked controller animation.
+The uploaded MyMoonke FBX is in the Unity project and has now been converted to a 3.05 MB GLB committed at `webxr/assets/mymoonke.glb`. The WebXR scene references that model and reports load success/failure in its status line. The WebXR avatar rig is not yet mapped to tracked controller animation, and its appearance still needs a physical Quest check.
 
 The Unity project and Quest runtime have not been compiled or device-tested by this repository workflow. A successful Pages deployment only confirms that the website was published.
 
