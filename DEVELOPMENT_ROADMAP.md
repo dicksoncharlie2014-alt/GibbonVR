@@ -1,51 +1,59 @@
-GibbonVR Development Roadmap
+# GibbonVR Development Roadmap
 
-Phase 1 – Foundations
+GibbonVR takes inspiration from the social flow and gameplay variety of successful arm-locomotion VR games, while keeping its own school setting, original characters, maps, creatures, names and visual identity. This is a feature plan, not a claim that online services are already working.
 
-* Set up the Unity project.
-* Configure OpenXR for Meta Quest.
-* Create VR head and hand tracking.
-* Build Gorilla-style arm locomotion.
+## 1. VR foundations
+- Meta Quest 3 support with tracked head and hands.
+- Comfortable arm-powered locomotion, climbing, pushing and grabbing.
+- Original three-digit hands and legless gibbon avatar.
+- Options for comfort, turning, audio and accessibility.
 
-Phase 2 – Multiplayer
+## 2. Social hub and parties
+- Detailed walkable school hub with a physical computer, leaderboard, noticeboards and cosmetic cabin.
+- Public room browser and private room codes.
+- Parties so friends can group up and stay together between rounds.
+- Player profiles, levels, mute and report controls.
+- Fur colour selection at the hub computer.
+- Live voice chat and room population once networking and moderation are integrated.
 
-* Create multiplayer rooms.
-* Synchronise player heads and hands.
-* Add player names.
-* Add joining and leaving.
+## 3. Progression
+- Daily and rotating challenges for exploration, teamwork and game rounds.
+- XP, player levels, titles and cosmetic unlocks.
+- Persistent inventory, earned currency and saved outfits.
+- Leaderboards based on real server data, with clear anti-cheat and moderation rules.
 
-Phase 3 – School Map
+## 4. Original school world
+- Classrooms, corridors, cafeteria, gym, library, reception and playground.
+- Secret routes, vents, climbing areas and interactive objects.
+- Distinct themed locations with readable navigation and environmental storytelling.
+- Original sound, lighting, props and environmental effects.
 
-* Build classrooms and corridors.
-* Add cafeteria, gym and library.
-* Add reception and playground.
-* Add secret rooms and climbing areas.
+## 5. Game modes and gameplay loops
+- **Regular / Just Chilling:** social exploration and casual play.
+- **Mines:** explore original underground areas, collect resources and return safely to a school-world processing point.
+- **Monsters in the School:** explore, complete objectives and avoid original creatures.
+- **Be the Monster:** one player takes the creature role in short rounds; use fair tracking and clear counterplay.
+- **Sandbox:** experiment with physics, climbing and approved toys.
+- **Don’t Splash:** navigate a rising-water obstacle course with moving platforms and hazards.
+- Each mode needs its own map flow, objectives, round start/end, scoring and replay loop.
 
-Phase 4 – Game Modes
+## 6. Cosmetics
+- Walk-in shop with physical shelves, display stands, try-on preview and checkout point.
+- Hats, masks, glasses, backpacks, trails, fur patterns and original creature cosmetics.
+- Preview before purchase; earned currency and saved inventory.
+- No real-money purchases until platform requirements, parental safeguards and secure purchase handling are designed.
 
-* Regular
-* Mines
-* Just Chilling
-* Monsters in Open Area
-* Be the Monster
-* Sandbox
-* Don’t Splash
+## 7. Online services and safety
+- Room hosting, matchmaking, private invites and synchronised player avatars.
+- Server-authoritative progression and inventory.
+- Voice controls, mute/block/report, moderation workflow and privacy-conscious defaults.
+- Protect younger players and provide safe social defaults.
 
-Phase 5 – Cosmetics
+## 8. Testing and release
+- Test locomotion comfort, collision, tracking and multiplayer latency.
+- Optimise models, materials, lighting and effects for standalone Quest performance.
+- Test every mode and social flow on real Quest hardware.
+- Keep the WebXR page as a browser prototype; the complete Quest game requires a working Unity build and integrated services.
 
-* Hats and masks.
-* Glasses and accessories.
-* Character colours.
-* Monster skins.
-* Inventory and saving.
-
-Phase 6 – Testing
-
-* Test multiplayer.
-* Improve performance.
-* Test comfort settings.
-* Test on Meta Quest 3.
-
-Important
-
-All assets must be original or properly licensed.
+## Asset and originality rule
+All game assets must be original or properly licensed. GILLA is a source of high-level inspiration only; do not copy its branding, maps, characters, artwork, UI assets or proprietary content.
