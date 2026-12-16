@@ -1,0 +1,26 @@
+name: Validate GibbonVR WebXR
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'webxr/**'
+      - 'tools/validate_webxr.py'
+      - '.github/workflows/validate-webxr.yml'
+  pull_request:
+    paths:
+      - 'webxr/**'
+      - 'tools/validate_webxr.py'
+      - '.github/workflows/validate-webxr.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate inline JavaScript and page structure
+        run: python3 tools/validate_webxr.py
