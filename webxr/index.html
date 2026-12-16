@@ -27,7 +27,7 @@
   </style>
 </head>
 <body>
-<div id="panel"><strong>🦍 GibbonVR — Christmas Lobby</strong><p>Explore the lobby. Swing your tracked hands to move; you do not need to crouch or touch the floor. The thumbstick is available as a fallback. Touch physical screens and displays with your hands. This is a lobby prototype: multiplayer is not connected yet, so the leaderboard will stay empty rather than showing fake players.</p><button id="enter">Enter VR</button><p id="status">Loading lobby…</p></div>
+<div id="panel"><strong>🦍 GibbonVR — Winter Lodge</strong><p>Explore the lobby. Swing your tracked hands to move; you do not need to crouch or touch the floor. The thumbstick is available as a fallback. Touch physical screens and displays with your hands. This is a lobby prototype: multiplayer is not connected yet, so the leaderboard will stay empty rather than showing fake players.</p><button id="enter">Enter VR</button><p id="status">Loading lobby…</p></div>
 <div id="lobby-ui" role="dialog" aria-live="polite"><h2 id="ui-title">GibbonVR</h2><p id="ui-copy"></p><div class="actions" id="ui-actions"></div></div>
 <a-scene background="color: #10251d" renderer="antialias: true; colorManagement: true" vr-mode-ui="enabled: true">
   <a-sky color="#10251d"></a-sky>
@@ -375,13 +375,13 @@
       <a-box position="0 0 .08" width="3.0" height=".065" depth=".09" color="#b18a5b"></a-box>
       <a-box position="0 -1.22 .02" width="3.42" height=".18" depth=".42" color="#805638"></a-box>
       <!-- Snowy pine silhouettes beyond the glass -->
-      <a-cone position="-.95 -.32 -.05" radius-bottom=".48" radius-top="0" height="1.28" color="#102d2a"></a-cone>
-      <a-cone position="-.95 .18 -.04" radius-bottom=".36" radius-top="0" height=".95" color="#174039"></a-cone>
-      <a-cone position=".9 -.38 -.05" radius-bottom=".55" radius-top="0" height="1.45" color="#0d2826"></a-cone>
-      <a-cone position=".9 .18 -.04" radius-bottom=".39" radius-top="0" height="1.02" color="#19453c"></a-cone>
-      <a-cone position=".05 -.58 -.03" radius-bottom=".34" radius-top="0" height=".86" color="#183b36"></a-cone>
-      <a-sphere position="-.95 .14 .02" radius=".17" color="#d9e9ed"></a-sphere>
-      <a-sphere position=".9 .18 .02" radius=".19" color="#d9e9ed"></a-sphere>
+      <a-cone position="-.95 -.32 .13" radius-bottom=".48" radius-top="0" height="1.28" color="#102d2a"></a-cone>
+      <a-cone position="-.95 .18 .13" radius-bottom=".36" radius-top="0" height=".95" color="#174039"></a-cone>
+      <a-cone position=".9 -.38 .13" radius-bottom=".55" radius-top="0" height="1.45" color="#0d2826"></a-cone>
+      <a-cone position=".9 .18 .13" radius-bottom=".39" radius-top="0" height="1.02" color="#19453c"></a-cone>
+      <a-cone position=".05 -.58 .13" radius-bottom=".34" radius-top="0" height=".86" color="#183b36"></a-cone>
+      <a-sphere position="-.95 .14 .16" radius=".17" color="#d9e9ed"></a-sphere>
+      <a-sphere position=".9 .18 .16" radius=".19" color="#d9e9ed"></a-sphere>
     </a-entity>
     <a-entity position="8.76 4.48 2.2" rotation="0 -90 0">
       <a-box width="3.12" height="2.34" depth=".055" color="#101a2d" material="roughness:.18; metalness:.08"></a-box>
@@ -391,11 +391,11 @@
       <a-box position="0 0 .08" width=".065" height="2.2" depth=".09" color="#b18a5b"></a-box>
       <a-box position="0 0 .08" width="3.0" height=".065" depth=".09" color="#b18a5b"></a-box>
       <a-box position="0 -1.22 .02" width="3.42" height=".18" depth=".42" color="#805638"></a-box>
-      <a-cone position="-.92 -.35 -.05" radius-bottom=".5" radius-top="0" height="1.35" color="#102d2a"></a-cone>
-      <a-cone position="-.92 .16 -.04" radius-bottom=".36" radius-top="0" height=".96" color="#174039"></a-cone>
-      <a-cone position=".94 -.4 -.05" radius-bottom=".56" radius-top="0" height="1.48" color="#0d2826"></a-cone>
-      <a-cone position=".94 .16 -.04" radius-bottom=".4" radius-top="0" height="1.02" color="#19453c"></a-cone>
-      <a-cone position="0 -.58 -.03" radius-bottom=".34" radius-top="0" height=".86" color="#183b36"></a-cone>
+      <a-cone position="-.92 -.35 .13" radius-bottom=".5" radius-top="0" height="1.35" color="#102d2a"></a-cone>
+      <a-cone position="-.92 .16 .13" radius-bottom=".36" radius-top="0" height=".96" color="#174039"></a-cone>
+      <a-cone position=".94 -.4 .13" radius-bottom=".56" radius-top="0" height="1.48" color="#0d2826"></a-cone>
+      <a-cone position=".94 .16 .13" radius-bottom=".4" radius-top="0" height="1.02" color="#19453c"></a-cone>
+      <a-cone position="0 -.58 .13" radius-bottom=".34" radius-top="0" height=".86" color="#183b36"></a-cone>
     </a-entity>
     <!-- Hearth logs, glowing ember bed and layered animated flames -->
     <a-entity position="-8.68 .56 -2.02">
@@ -457,7 +457,7 @@
 
   <a-entity id="snow"></a-entity>
   <a-entity id="playerRig" position="0 0 0" arm-swing-locomotion>
-    <a-camera id="camera" position="0 1.6 5.5" wasd-controls="acceleration: 25" look-controls>
+    <a-camera id="camera" position="0 1.72 5.5" wasd-controls="acceleration: 25" look-controls>
       <a-cursor color="#fff" fuse="false" raycaster="objects: .clickable"></a-cursor>
     </a-camera>
     <a-entity id="leftHand" hand-controls="hand: left" raycaster="objects: .clickable; far: 2.2; showLine: false"></a-entity>
