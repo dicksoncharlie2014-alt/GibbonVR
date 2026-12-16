@@ -20,6 +20,9 @@
     #lobby-ui .actions{display:flex;gap:8px;flex-wrap:wrap}
     #lobby-ui button{border:0;border-radius:9px;padding:9px 12px;font-weight:750;background:#a7ed78;color:#10220d}
     #lobby-ui button.secondary{background:#355b4a;color:white}
+
+    #lobby-ui{border-color:#d7b77b;box-shadow:0 12px 36px #000b, inset 0 0 0 2px #ffffff0b}
+    #lobby-ui button{border:1px solid #ffffff26;box-shadow:inset 0 1px #ffffff35}
     @media(max-width:600px){#panel{max-width:none}#panel p{font-size:12px}#enter{padding:8px 12px}#lobby-ui{bottom:8px}}
   </style>
 </head>
@@ -43,29 +46,44 @@
   <a-box position="0 7.2 -8.72" width="5.2" height="1.25" depth=".22" color="#633d27"></a-box>
   <a-text value="GIBBONVR" position="0 7.35 -8.56" align="center" width="8" color="#fff0c8"></a-text>
   <a-text value="WINTER LODGE  •  HAVE FUN!" position="0 6.85 -8.55" align="center" width="5" color="#bce9bd"></a-text>
-  <!-- COMPUTER station left -->
+  <!-- Detailed lobby computer terminal inspired by GILLA's practical room/fur setup station -->
   <a-entity position="-5 0 -4" rotation="0 18 0">
-    <a-box position="0 .65 0" width="2.5" height=".18" depth="1.15" color="#75482b"></a-box>
-    <a-box position="-.95 .32 0" width=".16" height=".65" depth=".16" color="#4c3020"></a-box>
-    <a-box position=".95 .32 0" width=".16" height=".65" depth=".16" color="#4c3020"></a-box>
-    <a-box position="0 1.55 -.2" width="1.45" height="1.05" depth=".12" color="#151c1a"></a-box>
-    <a-plane position="0 1.55 -.125" width="1.3" height=".88" color="#174d42"></a-plane>
-    <a-text value="ROOM COMPUTER" position="0 1.91 -.11" align="center" width="2.5" color="#d8ffce"></a-text>
-    <a-text value="WELCOME, GIBBON!" position="0 1.65 -.11" align="center" width="1.7" color="#ffffff"></a-text>
-    <a-box position="0 1.13 .05" width=".48" height=".035" depth=".28" color="#252b29"></a-box>
-    <a-text value="PUBLIC ROOMS" position="0 .92 .2" align="center" width="2.5" color="#fff"></a-text>
-    <a-box class="clickable action" data-action="rooms" position="0 .79 .2" width="1.75" height=".32" depth=".12" color="#287b55"></a-box>
-    <a-text value="FIND A ROOM" position="0 .79 .275" align="center" width="2.1" color="#fff"></a-text>
-    <a-box class="clickable action" data-action="modes" position="0 .39 .2" width="1.75" height=".32" depth=".12" color="#326b9a"></a-box>
-    <a-text value="GAME MODES" position="0 .39 .275" align="center" width="2.1" color="#fff"></a-text>
+    <a-box position="0 .68 0" width="2.8" height=".22" depth="1.3" color="#68432c"></a-box>
+    <a-box position="-.98 .34 0" width=".18" height=".68" depth=".2" color="#49301f"></a-box>
+    <a-box position=".98 .34 0" width=".18" height=".68" depth=".2" color="#49301f"></a-box>
+    <a-box position="0 1.72 -.2" width="1.72" height="1.2" depth=".16" color="#171d1b"></a-box>
+    <a-box position="0 1.72 -.105" width="1.58" height="1.06" depth=".025" color="#183d35"></a-box>
+    <a-plane position="0 1.72 -.087" width="1.48" height=".96" color="#164d40"></a-plane>
+    <a-text value="GIBBONVR  /  HUB" position="0 2.08 -.06" align="center" width="2.5" color="#d9ffcf"></a-text>
+    <a-text value="ROOMS  •  FUR  •  QUESTS" position="0 1.82 -.055" align="center" width="2.05" color="#ffffff"></a-text>
+    <a-text value="TOUCH SCREEN TO OPEN" position="0 1.48 -.055" align="center" width="1.8" color="#ffe3a0"></a-text>
+    <a-box position="0 1.12 .04" width=".62" height=".045" depth=".35" color="#202725"></a-box>
+    <a-box position="0 .91 .25" width="1.15" height=".08" depth=".48" color="#3c4540"></a-box>
+    <a-box position="0 .965 .25" width="1.02" height=".025" depth=".38" color="#a6b5a0"></a-box>
+    <a-text value="ROOM TERMINAL" position="0 .68 .68" align="center" width="2.6" color="#f4dfb8"></a-text>
+    <a-box class="clickable action" data-action="computer" position="0 1.72 -.045" width="1.48" height=".96" depth=".04" color="#ffffff" material="opacity:0; transparent:true"></a-box>
+    <a-box position="-1.22 .18 -.35" width=".12" height=".3" depth=".12" color="#bd9b67"></a-box>
+    <a-box position="1.22 .18 -.35" width=".12" height=".3" depth=".12" color="#bd9b67"></a-box>
+    <a-box position="-1.28 .86 -.35" width=".18" height=".18" depth=".18" color="#b63e3e"></a-box>
+    <a-box position="1.28 .86 -.35" width=".18" height=".18" depth=".18" color="#4b9a6b"></a-box>
   </a-entity>
-  <!-- LEADERBOARD back wall -->
+  <!-- Detailed room leaderboard: levels, status and social controls -->
   <a-entity position="0 3.8 -8.35">
-    <a-box width="4.2" height="3.3" depth=".22" color="#533a29"></a-box>
-    <a-plane position="0 0 .125" width="3.95" height="3.05" color="#102a26"></a-plane>
-    <a-text value="🏆  TOP GIBBONS" position="0 1.23 .15" align="center" width="5" color="#ffe7a1"></a-text>
-    <a-text value="1.  JungleKing       125 wins\n2.  BananaBuddy    98 wins\n3.  SwingMaster    76 wins\n4.  LittleGibbon      54 wins\n5.  SnowMonkey    42 wins" position="-1.65 .35 .16" width="4.2" line-height="58" color="#e8f5e9"></a-text>
-    <a-text value="DEMO SCORES • NOT LIVE" position="0 -1.25 .16" align="center" width="2.8" color="#a9c8b5"></a-text>
+    <a-box width="4.8" height="3.65" depth=".28" color="#4c3426"></a-box>
+    <a-box position="0 0 .16" width="4.56" height="3.42" depth=".05" color="#b18a59"></a-box>
+    <a-plane position="0 0 .195" width="4.38" height="3.24" color="#122b26"></a-plane>
+    <a-box position="0 1.39 .23" width="4.3" height=".48" depth=".045" color="#244d3d"></a-box>
+    <a-text value="ROOM LEADERBOARD" position="0 1.43 .27" align="center" width="5.1" color="#ffe4a0"></a-text>
+    <a-text value="PLAYER                         LEVEL" position="-1.8 .98 .27" width="4.3" color="#9bd6ad"></a-text>
+    <a-box position="0 .67 .24" width="4.15" height=".38" depth=".025" color="#254337"></a-box>
+    <a-text value="01   JungleKing                    28" position="-1.95 .67 .28" width="4.5" color="#ffffff"></a-text>
+    <a-text value="02   BananaBuddy                 21" position="-1.95 .23 .27" width="4.5" color="#e7f0e7"></a-text>
+    <a-box position="0 -.19 .24" width="4.15" height=".38" depth=".025" color="#254337"></a-box>
+    <a-text value="03   SwingMaster                  17" position="-1.95 -.19 .28" width="4.5" color="#ffffff"></a-text>
+    <a-text value="04   SnowMonkey                  12" position="-1.95 -.63 .27" width="4.5" color="#e7f0e7"></a-text>
+    <a-text value="LEVELS ARE VISIBLE TO THIS ROOM" position="0 -1.12 .27" align="center" width="3.3" color="#b9d5c2"></a-text>
+    <a-text value="TOUCH BOARD FOR PLAYER OPTIONS" position="0 -1.43 .27" align="center" width="3.2" color="#ffe4a0"></a-text>
+    <a-box class="clickable action" data-action="leaderboard" position="0 0 .31" width="4.3" height="3.18" depth=".035" color="#ffffff" material="opacity:0; transparent:true"></a-box>
   </a-entity>
   <!-- WALK-IN COSMETICS SHOP: enter the room and browse physical display stands -->
   <a-entity id="cosmetics-shop">
@@ -288,6 +306,17 @@ function showRooms(){showPanel('ROOM COMPUTER','Choose a destination. Online roo
  button('Public Rooms',()=>showPanel('PUBLIC ROOMS','No live servers are connected in this prototype. A real room browser needs a multiplayer service.',[button('Back',showRooms,true)])),
  button('Private Code',()=>showPanel('PRIVATE ROOM','Private room codes will work once room hosting is connected.',[button('Back',showRooms,true)])),
  button('Close',closePanel,true)]);}
+function showComputer(){showPanel('LOBBY COMPUTER','A proper hub terminal: join a public room, enter a private code, change your fur colour, or check today’s quests.',[
+ button('Find Public Room',()=>showPanel('PUBLIC ROOMS','The room browser will show open rooms and player counts when multiplayer is connected. This prototype has no live servers.',[button('Back',showComputer,true)])),
+ button('Enter Private Code',()=>{const code=prompt('Enter your private room code');if(code&&code.trim())showPanel('PRIVATE ROOM CODE', 'Code entered: '+code.trim()+'. Room joining is not connected yet.',[button('Back',showComputer,true)]);}),
+ button('Choose Fur Colour',()=>showPanel('FUR COLOUR','Choose a colour for your gibbon. This is a lobby preview only.',[
+ ...['Honey Gold','Forest Green','Ice Blue','Cocoa Brown','Berry Red'].map(colour=>button(colour,()=>showPanel('FUR UPDATED',colour+' selected for the local demo.',[button('Back',showComputer,true)]))),
+ button('Back',showComputer,true)])),
+ button('Daily Quests',()=>showPanel('DAILY QUESTS','TODAY’S CHALLENGES\\n• Play one round  —  100 XP\\n• Visit the cosmetic cabin  —  50 XP\\n• Play with a friend  —  150 XP\\n\\nQuest rewards are preview-only; progress is not saved.',[button('Back',showComputer,true)])),
+ button('Close',closePanel,true)]);}
+function showLeaderboard(){showPanel('ROOM LEADERBOARD','Players in this room • Levels are visible to everyone. Select a player to open social options.',[
+ ...['JungleKing  •  Level 28','BananaBuddy  •  Level 21','SwingMaster  •  Level 17','SnowMonkey  •  Level 12'].map(player=>button(player,()=>showPanel(player,'Player options (demo only).',[button('Mute Player',()=>showPanel('PLAYER MUTED','Mute is a visual demo only; voice chat is not connected.',[button('Back',showLeaderboard,true)])),button('Report Player',()=>showPanel('REPORT PLAYER','Reporting will be connected when multiplayer moderation is implemented.',[button('Back',showLeaderboard,true)])),button('Back',showLeaderboard,true)]))),
+ button('Close',closePanel,true)]);}
 function showModes(){showPanel('CHOOSE A GAME MODE','Choose a mode to preview. Starting a real match needs the game session system.',[
  ...['Regular','Mines','Just Chilling','Monsters','Sandbox'].map(mode=>button(mode,()=>showPanel(mode.toUpperCase(),'Selected '+mode+'. Matchmaking is not connected yet.',[button('Back',showModes,true),button('Close',closePanel,true)]))),
  button('Close',closePanel,true)]);}
@@ -303,7 +332,7 @@ function showTryOn(name,price){showPanel('TRY ON: '+name,'Preview this cosmetic 
  button('Try it on',()=>showPanel('LOOKING GOOD!','Your preview is wearing '+name+'. This is a local visual demo; saving an outfit is not connected.',[button('Back to Shop',showShop,true)])),
  button('Buy — '+price+' coins',()=>{if(coins<price){showPanel('NOT ENOUGH COINS','You need '+(price-coins)+' more coins.',[button('Back',showShop,true)]);return;}coins-=price;selectedCosmetics.push(name);showPanel('COSMETIC COLLECTED',name+' added to your demo collection. Balance: '+coins+' coins.',[button('Back to Shop',showShop,true)]);}),
  button('Back to Shop',showShop,true)]);}
-function actionFor(el){const action=el&&el.getAttribute('data-action');if(action==='rooms')showRooms();if(action==='modes')showModes();if(action==='shop')showShop();if(action==='item-santa')showTryOn('Santa Hat',250);if(action==='item-gold')showTryOn('Golden Fur',500);if(action==='item-gift')showTryOn('Gift Backpack',150);}
+function actionFor(el){const action=el&&el.getAttribute('data-action');if(action==='computer')showComputer();if(action==='leaderboard')showLeaderboard();if(action==='rooms')showRooms();if(action==='modes')showModes();if(action==='shop')showShop();if(action==='item-santa')showTryOn('Santa Hat',250);if(action==='item-gold')showTryOn('Golden Fur',500);if(action==='item-gift')showTryOn('Gift Backpack',150);}
 document.querySelectorAll('.action').forEach(el=>el.addEventListener('click',()=>actionFor(el)));
 document.querySelector('#enter').addEventListener('click',async()=>{
  try{if(!navigator.xr){status.textContent='WebXR is unavailable here. Open this page in a compatible headset browser.';return;}
@@ -321,7 +350,7 @@ function addSnow(){
   root.appendChild(flake);
  }
 }
-scene.addEventListener('loaded',()=>{addSnow();status.textContent='Winter Lodge ready. Desktop: WASD + mouse. VR: use either thumbstick to walk, or push your controllers against the floor to scoot like a gibbon. Reach out and touch a display or button with your hand and squeeze trigger.';});
+scene.addEventListener('loaded',()=>{addSnow();status.textContent='Winter Lodge ready. Desktop: WASD + mouse. VR: use either thumbstick to walk, or push your controllers against the floor to scoot like a gibbon. Reach out and touch the computer or leaderboard with your hand and squeeze trigger. No laser pointers.';});
 scene.addEventListener('enter-vr',()=>{status.textContent='Welcome to the GibbonVR Winter Lodge!';document.querySelector('#panel').style.opacity='.7';});
 scene.addEventListener('exit-vr',()=>{document.querySelector('#panel').style.opacity='1';});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();});
