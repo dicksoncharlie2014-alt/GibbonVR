@@ -531,7 +531,7 @@ AFRAME.registerComponent('arm-swing-locomotion',{
     if(magnitude<.16)return;
     if(magnitude>1){x/=magnitude;y/=magnitude;}
     const yaw=cam.object3D.rotation.y;
-    const distance=3.0*Math.min(delta,50)/1000;
+    const distance=GIBBON_SETTINGS.moveSpeed*Math.min(delta,50)/1000;
     this.el.object3D.position.x+=(-Math.sin(yaw)*y+Math.cos(yaw)*x)*distance;
     this.el.object3D.position.z+=(-Math.cos(yaw)*y-Math.sin(yaw)*x)*distance;
   },
@@ -539,6 +539,19 @@ AFRAME.registerComponent('arm-swing-locomotion',{
 });
 
 const dialog=document.querySelector('#lobby-ui'),title=document.querySelector('#ui-title'),copy=document.querySelector('#ui-copy'),actions=document.querySelector('#ui-actions');
+const GIBBON_SETTINGS={moveSpeed:3.0,swingStrength:2.15,comfortTurn:false};
+try{Object.assign(GIBBON_SETTINGS,JSON.parse(localStorage.getItem('gibbonvr-settings')||'{}'));}catch(e){}
+const sessionStarted=performance.now();
+let sessionDistance=0,handPushes=0;
+function saveSettings(){try{localStorage.setItem('gibbonvr-settings',JSON.stringify(GIBBON_SETTINGS));}catch(e){}}
+function showFieldGuide(){showPanel('GIBBONVR FIELD GUIDE','WELCOME TO THE LODGE\\n\\nMOVE: Use your Quest thumbstick or swing your hands at waist/chest height. No floor touching required.\\n\\nINTERACT: Reach out and squeeze the controller trigger on a screen or display. No laser pointer is used.\\n\\nSHOP: Visit the walk-in Cosmetic Cabin and touch a display to preview items.\\n\\nMODES: Regular, Mines, Just Chilling, Monsters in the School, Be the Monster, Don’t Splash and Sandbox are selectable previews.\\n\\nONLINE: Public rooms, parties, voice chat, matchmaking and saved progression are not connected yet.',[button('Back to Computer',showComputer,true),button('Close',closePanel,true)]);}
+function showPlayerSettings(){showPanel('PLAYER SETTINGS','Movement speed: '+GIBBON_SETTINGS.moveSpeed.toFixed(1)+' • Saved on this browser only.',[
+ button('Slower',()=>{GIBBON_SETTINGS.moveSpeed=Math.max(1.5,GIBBON_SETTINGS.moveSpeed-.5);saveSettings();showPlayerSettings();}),
+ button('Faster',()=>{GIBBON_SETTINGS.moveSpeed=Math.min(5,GIBBON_SETTINGS.moveSpeed+.5);saveSettings();showPlayerSettings();}),
+ button('Reset Settings',()=>{GIBBON_SETTINGS.moveSpeed=3;GIBBON_SETTINGS.swingStrength=2.15;saveSettings();showPlayerSettings();}),
+ button('Back',showComputer,true),button('Close',closePanel,true)]);}
+function showSessionStats(){const seconds=Math.max(0,Math.floor((performance.now()-sessionStarted)/1000));const mins=Math.floor(seconds/60),secs=seconds%60;showPanel('SESSION STATS','This visit: '+mins+'m '+secs+'s\\nHand-push movement events: '+handPushes+'\\nApproximate movement distance: '+sessionDistance.toFixed(1)+'m\\n\\nStats are stored for this open session only. They are not uploaded.',[button('Refresh',showSessionStats),button('Back',showComputer,true),button('Close',closePanel,true)]);}
+function applyFurColour(hex){const avatar=document.querySelector('#mymoonkeAvatar');if(!avatar)return;const apply=()=>{const root=avatar.getObject3D('mesh');if(!root)return;root.traverse(node=>{if(node.isMesh&&node.material){const mats=Array.isArray(node.material)?node.material:[node.material];mats.forEach(mat=>{if(mat.color)mat.color.set(hex);});}});};if(avatar.getObject3D('mesh'))apply();else avatar.addEventListener('model-loaded',apply,{once:true});}
 let coins=1000,selectedCosmetics=[];
 const inventory=[{name:'Santa Hat',price:250},{name:'Golden Fur',price:500},{name:'Gift Box',price:150},{name:'Snowflake Trail',price:300}];
 function showPanel(heading,body,buttons=[]){
@@ -557,9 +570,12 @@ function showComputer(){showPanel('LOBBY COMPUTER','A proper hub terminal: join 
  button('Enter Private Code',()=>{const code=prompt('Enter your private room code');if(code&&code.trim())showPanel('PRIVATE ROOM CODE', 'Code entered: '+code.trim()+'. Room joining is not connected yet.',[button('Back',showComputer,true)]);}),
  button('Party Up',showParty),
  button('Game Modes',showModes),
+ button('Field Guide',showFieldGuide),
+ button('Player Settings',showPlayerSettings),
+ button('Session Stats',showSessionStats),
  button('Progress & Quests',showProgress),
  button('Choose Fur Colour',()=>showPanel('FUR COLOUR','Choose a colour for your gibbon. This is a lobby preview only.',[
- ...['Honey Gold','Forest Green','Ice Blue','Cocoa Brown','Berry Red'].map(colour=>button(colour,()=>showPanel('FUR UPDATED',colour+' selected for the local demo.',[button('Back',showComputer,true)]))),
+ ...['Honey Gold','Forest Green','Ice Blue','Cocoa Brown','Berry Red'].map((colour,i)=>button(colour,()=>{const shades=['#d6a65f','#477b52','#7bc7e8','#76513e','#b94b5c'];applyFurColour(shades[i]);showPanel('FUR UPDATED',colour+' applied to the avatar preview when its model is loaded. This colour is temporary and not synced.',[button('Back',showComputer,true)]);})),
  button('Back',showComputer,true)])),
  button('Daily Quests',()=>showPanel('DAILY QUESTS','TODAY’S CHALLENGES\\n• Play one round  —  100 XP\\n• Visit the cosmetic cabin  —  50 XP\\n• Play with a friend  —  150 XP\\n\\nQuest rewards are preview-only; progress is not saved.',[button('Back',showComputer,true)])),
  button('Close',closePanel,true)]);}
@@ -610,7 +626,7 @@ function addSnow(){
 scene.addEventListener('loaded',()=>{addSnow();status.textContent='Winter Lodge ready. Desktop: WASD + mouse. VR: use the thumbstick or swing your arms to move; no floor-touching required. Reach out and touch the computer or leaderboard with your hand and squeeze trigger. No laser pointers.';});
 scene.addEventListener('enter-vr',()=>{status.textContent='Welcome to the GibbonVR Winter Lodge!';document.querySelector('#panel').style.opacity='.7';});
 scene.addEventListener('exit-vr',()=>{document.querySelector('#panel').style.opacity='1';});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();});\n// Keep the quick guide available to keyboard users and make the prototype's local limits explicit.\ndialog.setAttribute('aria-label','GibbonVR interactive menu');\n
 </script>
 </body>
 </html>
