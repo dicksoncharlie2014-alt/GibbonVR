@@ -654,7 +654,10 @@ function addSnow(){
 scene.addEventListener('loaded',()=>{addSnow();addWinterHunt();status.textContent='Winter Lodge ready. Desktop: WASD + mouse. VR: use the thumbstick or swing your arms to move; no floor-touching required. Reach out and touch the computer or leaderboard with your hand and squeeze trigger. No laser pointers.';});
 scene.addEventListener('enter-vr',()=>{status.textContent='Welcome to the GibbonVR Winter Lodge!';document.querySelector('#panel').style.opacity='.7';});
 scene.addEventListener('exit-vr',()=>{document.querySelector('#panel').style.opacity='1';});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();});\n// Keep the quick guide available to keyboard users and make the prototype's local limits explicit.\ndialog.setAttribute('aria-label','GibbonVR interactive menu');\n
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();});
+// Keep the quick guide available to keyboard users and make the prototype's local limits explicit.
+dialog.setAttribute('aria-label','GibbonVR interactive menu');
+
 </script>
 </body>
 </html>
