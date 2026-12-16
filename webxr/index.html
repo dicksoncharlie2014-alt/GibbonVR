@@ -11,10 +11,21 @@
     #panel strong{font-size:18px}#panel p{margin:5px 0;font-size:13px;line-height:1.35}
     #enter{border:0;border-radius:10px;background:#a7ed78;color:#10220d;font-weight:800;padding:10px 15px;font-size:15px}
     #status{color:#d9f5cf}a-scene{height:100%;width:100%}
+  
+    #panel{transition:opacity .2s ease;max-height:34vh;overflow:auto}
+    #panel p{max-width:62ch}
+    #lobby-ui{position:fixed;z-index:6;left:12px;right:12px;bottom:14px;margin:auto;max-width:520px;padding:14px;border-radius:16px;border:1px solid #ffffff35;background:#071b13ee;color:#fff;display:none;box-shadow:0 12px 36px #0009}
+    #lobby-ui h2{font-size:18px;margin:0 0 8px;color:#ffe4a0}
+    #lobby-ui p{font-size:13px;line-height:1.4;margin:5px 0 10px}
+    #lobby-ui .actions{display:flex;gap:8px;flex-wrap:wrap}
+    #lobby-ui button{border:0;border-radius:9px;padding:9px 12px;font-weight:750;background:#a7ed78;color:#10220d}
+    #lobby-ui button.secondary{background:#355b4a;color:white}
+    @media(max-width:600px){#panel{max-width:none}#panel p{font-size:12px}#enter{padding:8px 12px}#lobby-ui{bottom:8px}}
   </style>
 </head>
 <body>
 <div id="panel"><strong>🦍 GibbonVR — Christmas Lobby</strong><p>Explore the lobby. Aim at the glowing buttons and click, or point your VR controller and press the trigger. This is a lobby prototype: room joining, purchases and live player scores are not connected yet.</p><button id="enter">Enter VR</button><p id="status">Loading lobby…</p></div>
+<div id="lobby-ui" role="dialog" aria-live="polite"><h2 id="ui-title">GibbonVR</h2><p id="ui-copy"></p><div class="actions" id="ui-actions"></div></div>
 <a-scene background="color: #10251d" renderer="antialias: true; colorManagement: true" vr-mode-ui="enabled: true">
   <a-sky color="#10251d"></a-sky>
   <!-- Warm lodge floor and walls -->
@@ -88,6 +99,51 @@
   <a-box position="-7 .18 -6.1" width=".65" height=".36" depth=".55" color="#c72f3d"></a-box>
   <a-box position="-7.25 .18 -5.65" width=".5" height=".36" depth=".5" color="#e0b94e"></a-box>
   <a-box position="-6.65 .18 -5.75" width=".55" height=".36" depth=".48" color="#2c8b59"></a-box>
+
+  <a-entity position="-8.7 0 -2.6" rotation="0 90 0">
+    <a-box position="0 1.15 0" width="2.6" height="2.3" depth=".55" color="#765039"></a-box>
+    <a-box position="0 1.05 .3" width="1.65" height="1.55" depth=".12" color="#241b18"></a-box>
+    <a-cone position="-.38 .9 .5" radius-bottom=".22" radius-top=".04" height=".8" color="#e85b24" animation="property: scale; to: 1 .82 1; dir: alternate; dur: 480; loop: true"></a-cone>
+    <a-cone position=".12 .92 .5" radius-bottom=".25" radius-top=".04" height=".95" color="#ffc24d" animation="property: scale; to: .82 1 1; dir: alternate; dur: 620; loop: true"></a-cone>
+    <a-cone position=".48 .84 .5" radius-bottom=".18" radius-top=".03" height=".68" color="#d93c20"></a-cone>
+    <a-box position="0 2.38 .05" width="2.95" height=".18" depth=".78" color="#56351f"></a-box>
+    <a-box position="-.72 2.58 .15" width=".38" height=".25" depth=".3" color="#b83a35"></a-box>
+    <a-box position=".72 2.58 .15" width=".38" height=".25" depth=".3" color="#2d8955"></a-box>
+  </a-entity>
+  <a-entity position="-3.8 0 1.8" rotation="0 25 0">
+    <a-box position="0 .48 0" width="2.5" height=".22" depth=".8" color="#6b4029"></a-box>
+    <a-box position="0 .78 -.28" width="2.5" height=".62" depth=".18" color="#6b4029"></a-box>
+    <a-box position="0 .63 0" width="2.25" height=".12" depth=".62" color="#9d343c"></a-box>
+    <a-box position="-1.05 .25 0" width=".16" height=".5" depth=".16" color="#4b3020"></a-box>
+    <a-box position="1.05 .25 0" width=".16" height=".5" depth=".16" color="#4b3020"></a-box>
+  </a-entity>
+  <a-entity position="3.8 0 1.8" rotation="0 -25 0">
+    <a-box position="0 .48 0" width="2.5" height=".22" depth=".8" color="#6b4029"></a-box>
+    <a-box position="0 .78 -.28" width="2.5" height=".62" depth=".18" color="#6b4029"></a-box>
+    <a-box position="0 .63 0" width="2.25" height=".12" depth=".62" color="#28634a"></a-box>
+    <a-box position="-1.05 .25 0" width=".16" height=".5" depth=".16" color="#4b3020"></a-box>
+    <a-box position="1.05 .25 0" width=".16" height=".5" depth=".16" color="#4b3020"></a-box>
+  </a-entity>
+  <a-entity position="-9.55 4.5 2.2" rotation="0 90 0">
+    <a-box width="3.2" height="2.5" depth=".18" color="#583a27"></a-box>
+    <a-plane position="0 0 .105" width="2.92" height="2.22" color="#7299a0" material="opacity:.78; transparent:true"></a-plane>
+    <a-box position="0 0 .16" width=".09" height="2.2" depth=".08" color="#e0c69a"></a-box>
+    <a-box position="0 0 .16" width="2.9" height=".09" depth=".08" color="#e0c69a"></a-box>
+    <a-text value="❄ WINTER ❄" position="0 -.88 .17" align="center" width="2.5" color="#efffff"></a-text>
+  </a-entity>
+  <a-entity position="9.55 4.5 2.2" rotation="0 -90 0">
+    <a-box width="3.2" height="2.5" depth=".18" color="#583a27"></a-box>
+    <a-plane position="0 0 .105" width="2.92" height="2.22" color="#7299a0" material="opacity:.78; transparent:true"></a-plane>
+    <a-box position="0 0 .16" width=".09" height="2.2" depth=".08" color="#e0c69a"></a-box>
+    <a-box position="0 0 .16" width="2.9" height=".09" depth=".08" color="#e0c69a"></a-box>
+    <a-text value="❄ SNOWFALL ❄" position="0 -.88 .17" align="center" width="2.5" color="#efffff"></a-text>
+  </a-entity>
+  <a-cylinder position="-5.5 .42 1.8" radius=".48" height=".12" color="#74452b"></a-cylinder>
+  <a-cylinder position="-5.5 .2 1.8" radius=".08" height=".4" color="#51331f"></a-cylinder>
+  <a-sphere position="-5.5 .88 1.8" radius=".22" color="#ffd77a" emissive="#b47b28"></a-sphere>
+  <a-cylinder position="5.5 .42 1.8" radius=".48" height=".12" color="#74452b"></a-cylinder>
+  <a-cylinder position="5.5 .2 1.8" radius=".08" height=".4" color="#51331f"></a-cylinder>
+  <a-sphere position="5.5 .88 1.8" radius=".22" color="#ffd77a" emissive="#b47b28"></a-sphere>
   <!-- Wreaths and garlands -->
   <a-torus position="0 5.8 -8.55" radius="1.05" radius-tubular=".12" color="#287b46"></a-torus>
   <a-sphere position="-.55 5.15 -8.4" radius=".13" color="#d73a45"></a-sphere><a-sphere position=".55 5.15 -8.4" radius=".13" color="#d73a45"></a-sphere>
@@ -98,14 +154,23 @@
   <a-sphere position="-2 7.8 -8.3" radius=".13" color="#e84a50" emissive="#9c1a20"></a-sphere>
   <a-sphere position="2 7.8 -8.3" radius=".13" color="#5eb9e8" emissive="#267ca8"></a-sphere>
   <a-sphere position="4 7.8 -8.3" radius=".13" color="#ffd56a" emissive="#ffb52e"></a-sphere>
+
+  <a-torus position="-3.2 8.5 -8.2" rotation="0 0 90" radius="2.1" radius-tubular=".09" color="#287b46"></a-torus>
+  <a-sphere position="-4.6 8.25 -8.1" radius=".13" color="#d9434b" emissive="#7b1c20"></a-sphere>
+  <a-sphere position="-3.2 6.4 -8.1" radius=".13" color="#f3d36c" emissive="#96701c"></a-sphere>
+  <a-sphere position="-1.8 8.25 -8.1" radius=".13" color="#5aa9dc" emissive="#235d83"></a-sphere>
+  <a-torus position="3.2 8.5 -8.2" rotation="0 0 90" radius="2.1" radius-tubular=".09" color="#287b46"></a-torus>
+  <a-sphere position="1.8 8.25 -8.1" radius=".13" color="#d9434b" emissive="#7b1c20"></a-sphere>
+  <a-sphere position="3.2 6.4 -8.1" radius=".13" color="#f3d36c" emissive="#96701c"></a-sphere>
+  <a-sphere position="4.6 8.25 -8.1" radius=".13" color="#5aa9dc" emissive="#235d83"></a-sphere>
   <!-- Snow outside-style particles inside the lodge for festive atmosphere -->
   <a-entity id="snow"></a-entity>
   <a-entity position="0 0 0">
     <a-camera id="camera" position="0 1.6 5.5" wasd-controls="acceleration: 25" look-controls>
       <a-cursor color="#fff" fuse="false" raycaster="objects: .clickable"></a-cursor>
     </a-camera>
-    <a-entity id="leftHand" hand-controls="hand: left" laser-controls="hand: left" raycaster="objects: .clickable"></a-entity>
-    <a-entity id="rightHand" hand-controls="hand: right" laser-controls="hand: right" raycaster="objects: .clickable"></a-entity>
+    <a-entity id="leftHand" hand-controls="hand: left" laser-controls="hand: left" cursor="rayOrigin: entity; fuse: false" raycaster="objects: .clickable"></a-entity>
+    <a-entity id="rightHand" hand-controls="hand: right" laser-controls="hand: right" cursor="rayOrigin: entity; fuse: false" raycaster="objects: .clickable"></a-entity>
   </a-entity>
   <a-light type="ambient" color="#d9f2e4" intensity="1.25"></a-light>
   <a-light type="point" position="0 7 0" color="#ffdba0" intensity="1.1" distance="18"></a-light>
@@ -113,22 +178,53 @@
 </a-scene>
 <script>
 const scene=document.querySelector('a-scene'),status=document.querySelector('#status');
-const messages={
- rooms:'ROOM FINDER: Public rooms, friends rooms and private codes will appear here when multiplayer is connected.',
- modes:'GAME MODES: Regular • Mines • Just Chilling • Monsters • Sandbox. Mode selection is a visual preview for now.',
- shop:'WINTER SHOP: Santa Hat (250), Golden Fur (500), Gift Box (150). Purchases and currency are not connected yet.'
-};
-function actionFor(el){const action=el&&el.getAttribute('data-action');if(action){status.textContent=messages[action]||'Coming soon!';}}
+const dialog=document.querySelector('#lobby-ui'),title=document.querySelector('#ui-title'),copy=document.querySelector('#ui-copy'),actions=document.querySelector('#ui-actions');
+let coins=1000,selectedCosmetics=[];
+const inventory=[{name:'Santa Hat',price:250},{name:'Golden Fur',price:500},{name:'Gift Box',price:150},{name:'Snowflake Trail',price:300}];
+function showPanel(heading,body,buttons=[]){
+ title.textContent=heading;copy.textContent=body;actions.replaceChildren();
+ buttons.forEach(b=>{const el=document.createElement('button');el.textContent=b.label;if(b.secondary)el.className='secondary';el.addEventListener('click',b.run);actions.appendChild(el);});
+ dialog.style.display='block';
+}
+function closePanel(){dialog.style.display='none';}
+function button(label,run,secondary=false){return {label,run,secondary};}
+function showRooms(){showPanel('ROOM COMPUTER','Choose a destination. Online room discovery is not connected yet.',[
+ button('Public Rooms',()=>showPanel('PUBLIC ROOMS','No live servers are connected in this prototype. A real room browser needs a multiplayer service.',[button('Back',showRooms,true)])),
+ button('Private Code',()=>showPanel('PRIVATE ROOM','Private room codes will work once room hosting is connected.',[button('Back',showRooms,true)])),
+ button('Close',closePanel,true)]);}
+function showModes(){showPanel('CHOOSE A GAME MODE','Choose a mode to preview. Starting a real match needs the game session system.',[
+ ...['Regular','Mines','Just Chilling','Monsters','Sandbox'].map(mode=>button(mode,()=>showPanel(mode.toUpperCase(),'Selected '+mode+'. Matchmaking is not connected yet.',[button('Back',showModes,true),button('Close',closePanel,true)]))),
+ button('Close',closePanel,true)]);}
+function showShop(){showPanel('WINTER COSMETICS','Demo wallet: '+coins+' coins. These are local prototype selections only; nothing is charged or saved online.',[
+ ...inventory.map(item=>button(item.name+' — '+item.price+' coins',()=>{
+   if(selectedCosmetics.includes(item.name)){showPanel(item.name,'Already in your demo collection.',[button('Back',showShop,true)]);return;}
+   if(coins<item.price){showPanel('NOT ENOUGH COINS','You need '+(item.price-coins)+' more coins.',[button('Back',showShop,true)]);return;}
+   coins-=item.price;selectedCosmetics.push(item.name);
+   showPanel('ADDED TO DEMO COLLECTION',item.name+' selected. Demo balance: '+coins+' coins.',[button('Back to Shop',showShop,true),button('Close',closePanel,true)]);
+ })),
+ button('Close',closePanel,true)]);}
+function actionFor(el){const action=el&&el.getAttribute('data-action');if(action==='rooms')showRooms();if(action==='modes')showModes();if(action==='shop')showShop();}
 document.querySelectorAll('.action').forEach(el=>el.addEventListener('click',()=>actionFor(el)));
 document.querySelector('#enter').addEventListener('click',async()=>{
-  try{if(!navigator.xr){status.textContent='WebXR is not available in this browser. Open this page in your headset browser.';return;}
-  const ok=await navigator.xr.isSessionSupported('immersive-vr');
-  if(!ok){status.textContent='This browser does not support immersive VR.';return;}
-  await scene.enterVR();}catch(e){status.textContent='Could not start VR: '+e.message;}
+ try{if(!navigator.xr){status.textContent='WebXR is unavailable here. Open this page in a compatible headset browser.';return;}
+ const ok=await navigator.xr.isSessionSupported('immersive-vr');if(!ok){status.textContent='This browser does not support immersive VR.';return;}
+ await scene.enterVR();}catch(e){status.textContent='Could not start VR: '+e.message;}
 });
-scene.addEventListener('loaded',()=>status.textContent='Lobby ready. Desktop: WASD + mouse. VR: point at a glowing station button and press the trigger.');
-scene.addEventListener('enter-vr',()=>{status.textContent='Welcome to the GibbonVR Winter Lodge!';document.querySelector('#panel').style.opacity='.72';});
+function addSnow(){
+ const root=document.querySelector('#snow');
+ for(let i=0;i<58;i++){
+  const flake=document.createElement('a-sphere');
+  const x=(Math.random()-.5)*17,z=(Math.random()-.5)*15,y=Math.random()*8+.5,size=.018+Math.random()*.035;
+  flake.setAttribute('position',x+' '+y+' '+z);flake.setAttribute('radius',size);
+  flake.setAttribute('material','color: #f3fbff; emissive: #8baeb9; opacity: .78; transparent: true');
+  flake.setAttribute('animation','property: position; to: '+(x+(Math.random()-.5)*1.2)+' 0 '+z+'; dur: '+(6500+Math.random()*9000)+'; easing: linear; loop: true');
+  root.appendChild(flake);
+ }
+}
+scene.addEventListener('loaded',()=>{addSnow();status.textContent='Winter Lodge ready. Desktop: WASD + mouse. VR: aim at a station button and press trigger.';});
+scene.addEventListener('enter-vr',()=>{status.textContent='Welcome to the GibbonVR Winter Lodge!';document.querySelector('#panel').style.opacity='.7';});
 scene.addEventListener('exit-vr',()=>{document.querySelector('#panel').style.opacity='1';});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();});
 </script>
 </body>
 </html>
