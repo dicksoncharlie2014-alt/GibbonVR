@@ -14,7 +14,7 @@
   </style>
 </head>
 <body>
-<div id="panel"><strong>🦍 GibbonVR — Jungle test</strong><p>Look around and explore. On a Quest headset, press Enter VR. Use the left stick to move and right stick to turn. Grip either controller to grab a vine/branch.</p><button id="enter">Enter VR</button><p id="status">Loading 3D world…</p></div>
+<div id="panel"><strong>🦍 GibbonVR — Jungle test</strong><p>Look around and explore. On a Quest headset, press Enter VR. This first build is a scene/VR-entry test; controller movement and grabbing are not implemented yet.</p><button id="enter">Enter VR</button><p id="status">Loading 3D world…</p></div>
 <a-scene background="color: #87c9d5" renderer="antialias: true; colorManagement: true" vr-mode-ui="enabled: true" embedded="false">
   <a-sky color="#83c9d5"></a-sky>
   <a-plane rotation="-90 0 0" width="100" height="100" color="#326b36" material="roughness:1"></a-plane>
@@ -61,7 +61,7 @@ document.querySelector('#enter').addEventListener('click',async()=>{
   if(!ok){status.textContent='This browser does not support immersive VR.';return;}
   await scene.enterVR();}catch(e){status.textContent='Could not start VR: '+e.message;}
 });
-scene.addEventListener('loaded',()=>status.textContent='World ready. Desktop: WASD + mouse. VR: use the headset controls.');
+scene.addEventListener('loaded',()=>status.textContent='World ready. Desktop: WASD + mouse. VR: look around with your headset. Controller movement is not implemented yet.');
 scene.addEventListener('enter-vr',()=>{status.textContent='You are in VR. Explore the jungle!';document.querySelector('#panel').style.opacity='.75';});
 scene.addEventListener('exit-vr',()=>{document.querySelector('#panel').style.opacity='1';});
 </script>
