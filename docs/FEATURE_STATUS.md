@@ -13,7 +13,7 @@ Updated: 2026-12-17
 | Winter Hunt | Five local collectibles and demo reward | Persistent/server-validated quests and rewards |
 | Leaderboard | Honest empty state | Multiplayer identity and validated server data |
 | Voice chat | Not implemented | Spatial voice service, controls and moderation |
-| MyMoonke avatar | FBX committed to Unity assets | Successful GLB conversion, browser load verification and rig mapping |
+| MyMoonke avatar | FBX and 3.05 MB GLB committed; WebXR scene references it | Quest visual verification and tracked-controller rig mapping |
 | Unity build | Project files present | Unity compilation and Quest device testing |
 
 ## Verification notes
