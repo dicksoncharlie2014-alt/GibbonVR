@@ -57,3 +57,17 @@ GibbonVR takes inspiration from the social flow and gameplay variety of successf
 
 ## Asset and originality rule
 All game assets must be original or properly licensed. GILLA is a source of high-level inspiration only; do not copy its branding, maps, characters, artwork, UI assets or proprietary content.
+
+
+## 9. Current WebXR visual polish pass
+- Main hub target: a dark winter-night cabin with warm lanterns, a visible fireplace glow, timber trim, readable window framing, snowy pine silhouettes, layered rugs, soft seating and a warm chandelier.
+- Keep the lobby readable and navigable: preserve clear walking space between the spawn point, room computer, leaderboard, and cosmetic cabin.
+- Art direction: use clean silhouettes, consistent material roughness, restrained warm/cool contrast and fewer oversized flat-colour surfaces. Prefer authored low-poly meshes with bevels and proper UV textures over piles of primitive boxes for the final Quest build.
+- Performance: keep lighting and particle counts conservative for standalone Quest; profile on headset before increasing shadows, transparency or post-processing.
+- Inspiration guardrail: borrow only broad design principles from Gorilla Tag, GILLA and MonkRot (expressive arm locomotion, social hubs, readable game loops and playful cosmetics). All GibbonVR maps, UI styling, characters, sounds and props remain original or properly licensed.
+
+## 10. Current prototype truth
+- The WebXR page is an interactive visual prototype, not the finished Quest game.
+- Party invites, public/private matchmaking, live voice, server-backed leaderboard, XP, quests, currency, inventory and purchases are not yet connected to online services.
+- WebXR arm-swing and thumbstick movement are experimental and must be comfort-tested on Quest.
+- The Unity project and GorillaLocomotion integration still require a real Unity build, device testing, profiling and store-readiness work.
