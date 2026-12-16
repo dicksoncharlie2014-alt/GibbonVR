@@ -362,6 +362,99 @@
   <a-sphere position="3.2 6.4 -8.1" radius=".13" color="#f3d36c" emissive="#96701c"></a-sphere>
   <a-sphere position="4.6 8.25 -8.1" radius=".13" color="#5aa9dc" emissive="#235d83"></a-sphere>
   <!-- Snow outside-style particles inside the lodge for festive atmosphere -->
+  
+  <!-- Detail pass: layered windows, firelight, soft furnishings and crisp cabin trim -->
+  <a-entity id="lodge-detail-pass">
+    <!-- Interior window glazing sits on the room side of the log courses so the night view reads clearly -->
+    <a-entity position="-8.76 4.48 2.2" rotation="0 90 0">
+      <a-box width="3.12" height="2.34" depth=".055" color="#101a2d" material="roughness:.18; metalness:.08"></a-box>
+      <a-box position="0 0 .045" width="3.02" height="2.24" depth=".025" color="#172842"></a-box>
+      <a-box position="0 0 .075" width=".105" height="2.28" depth=".08" color="#68452d"></a-box>
+      <a-box position="0 0 .075" width="3.08" height=".105" depth=".08" color="#68452d"></a-box>
+      <a-box position="0 0 .08" width=".065" height="2.2" depth=".09" color="#b18a5b"></a-box>
+      <a-box position="0 0 .08" width="3.0" height=".065" depth=".09" color="#b18a5b"></a-box>
+      <a-box position="0 -1.22 .02" width="3.42" height=".18" depth=".42" color="#805638"></a-box>
+      <!-- Snowy pine silhouettes beyond the glass -->
+      <a-cone position="-.95 -.32 -.05" radius-bottom=".48" radius-top="0" height="1.28" color="#102d2a"></a-cone>
+      <a-cone position="-.95 .18 -.04" radius-bottom=".36" radius-top="0" height=".95" color="#174039"></a-cone>
+      <a-cone position=".9 -.38 -.05" radius-bottom=".55" radius-top="0" height="1.45" color="#0d2826"></a-cone>
+      <a-cone position=".9 .18 -.04" radius-bottom=".39" radius-top="0" height="1.02" color="#19453c"></a-cone>
+      <a-cone position=".05 -.58 -.03" radius-bottom=".34" radius-top="0" height=".86" color="#183b36"></a-cone>
+      <a-sphere position="-.95 .14 .02" radius=".17" color="#d9e9ed"></a-sphere>
+      <a-sphere position=".9 .18 .02" radius=".19" color="#d9e9ed"></a-sphere>
+    </a-entity>
+    <a-entity position="8.76 4.48 2.2" rotation="0 -90 0">
+      <a-box width="3.12" height="2.34" depth=".055" color="#101a2d" material="roughness:.18; metalness:.08"></a-box>
+      <a-box position="0 0 .045" width="3.02" height="2.24" depth=".025" color="#172842"></a-box>
+      <a-box position="0 0 .075" width=".105" height="2.28" depth=".08" color="#68452d"></a-box>
+      <a-box position="0 0 .075" width="3.08" height=".105" depth=".08" color="#68452d"></a-box>
+      <a-box position="0 0 .08" width=".065" height="2.2" depth=".09" color="#b18a5b"></a-box>
+      <a-box position="0 0 .08" width="3.0" height=".065" depth=".09" color="#b18a5b"></a-box>
+      <a-box position="0 -1.22 .02" width="3.42" height=".18" depth=".42" color="#805638"></a-box>
+      <a-cone position="-.92 -.35 -.05" radius-bottom=".5" radius-top="0" height="1.35" color="#102d2a"></a-cone>
+      <a-cone position="-.92 .16 -.04" radius-bottom=".36" radius-top="0" height=".96" color="#174039"></a-cone>
+      <a-cone position=".94 -.4 -.05" radius-bottom=".56" radius-top="0" height="1.48" color="#0d2826"></a-cone>
+      <a-cone position=".94 .16 -.04" radius-bottom=".4" radius-top="0" height="1.02" color="#19453c"></a-cone>
+      <a-cone position="0 -.58 -.03" radius-bottom=".34" radius-top="0" height=".86" color="#183b36"></a-cone>
+    </a-entity>
+    <!-- Hearth logs, glowing ember bed and layered animated flames -->
+    <a-entity position="-8.68 .56 -2.02">
+      <a-cylinder position="-.34 .12 0" rotation="0 0 90" radius=".085" height=".92" color="#4b2b1d"></a-cylinder>
+      <a-cylinder position=".32 .12 0" rotation="0 0 90" radius=".085" height=".82" color="#593321"></a-cylinder>
+      <a-box position="0 .11 .12" width="1.5" height=".12" depth=".18" color="#a44725" material="emissive:#6f1c0b; emissiveIntensity:.65"></a-box>
+      <a-cone position="-.35 .55 .08" radius-bottom=".25" radius-top=".025" height=".86" color="#ff8b32" material="emissive:#e94a12; emissiveIntensity:.9" animation="property:scale; to:1 .88 1; dir:alternate; dur:520; loop:true"></a-cone>
+      <a-cone position=".05 .62 .1" radius-bottom=".28" radius-top=".02" height="1.02" color="#ffd16b" material="emissive:#ff7a1a; emissiveIntensity:1" animation="property:scale; to:.88 1.08 .9; dir:alternate; dur:430; loop:true"></a-cone>
+      <a-cone position=".37 .48 .07" radius-bottom=".22" radius-top=".02" height=".76" color="#ff6b25" material="emissive:#e83a0d; emissiveIntensity:.9" animation="property:scale; to:1.08 .9 1; dir:alternate; dur:610; loop:true"></a-cone>
+      <a-light type="point" position="0 .65 .42" color="#ff873b" intensity="1.15" distance="5" decay="2"></a-light>
+    </a-entity>
+    <!-- Layered rug and stitched border -->
+    <a-box position="0 .29 .15" width="6.2" height=".045" depth="4.0" color="#34251f"></a-box>
+    <a-box position="0 .318 .15" width="5.92" height=".025" depth="3.72" color="#8b3434"></a-box>
+    <a-box position="0 .336 .15" width="5.62" height=".018" depth="3.42" color="#284b3a"></a-box>
+    <a-box position="0 .35 .15" width="5.34" height=".012" depth="3.14" color="#a7794b"></a-box>
+    <a-box position="0 .358 .15" width="4.95" height=".012" depth="2.75" color="#60402d"></a-box>
+    <!-- Cosy reading corner: rounded cushions, coffee table, books and warm table lamp -->
+    <a-entity position="4.8 0 .15">
+      <a-box position="0 .62 0" width="3.0" height=".82" depth="1.0" radius=".12" color="#315b49"></a-box>
+      <a-box position="0 1.12 -.34" width="3.0" height="1.0" depth=".32" color="#244638"></a-box>
+      <a-box position="-1.05 .88 .18" width=".78" height=".24" depth=".72" color="#b77a52"></a-box>
+      <a-box position="-.12 .88 .18" width=".78" height=".24" depth=".72" color="#d0b07a"></a-box>
+      <a-box position=".82 .88 .18" width=".78" height=".24" depth=".72" color="#9b4d45"></a-box>
+      <a-box position="0 .2 -.2" width="2.55" height=".28" depth=".72" color="#513522"></a-box>
+      <a-box position="0 .42 -.2" width="2.35" height=".12" depth=".62" color="#805638"></a-box>
+    </a-entity>
+    <a-entity position="2.75 0 -1.35">
+      <a-cylinder position="0 .48 0" radius=".62" height=".12" color="#68452d"></a-cylinder>
+      <a-cylinder position="0 .23 0" radius=".075" height=".4" color="#49301f"></a-cylinder>
+      <a-box position="-.22 .57 0" width=".34" height=".06" depth=".42" color="#a34c36"></a-box>
+      <a-box position=".2 .59 0" width=".3" height=".08" depth=".38" color="#d2b47e"></a-box>
+      <a-cylinder position=".0 .82 0" radius=".12" height=".35" color="#b58a56"></a-cylinder>
+      <a-cone position="0 1.12 0" radius-bottom=".38" radius-top=".12" height=".48" color="#e8c98e" material="emissive:#a56d35; emissiveIntensity:.18"></a-cone>
+      <a-light type="point" position="0 1.0 .08" color="#ffd18a" intensity=".48" distance="4"></a-light>
+    </a-entity>
+    <!-- Overhead timber chandelier with warm bulbs -->
+    <a-entity position="0 8.85 -1.2">
+      <a-cylinder position="0 .35 0" radius=".045" height=".7" color="#49301f"></a-cylinder>
+      <a-torus position="0 0 0" rotation="90 0 0" radius="1.05" radius-tubular=".075" color="#68452d"></a-torus>
+      <a-sphere position="-1 0 0" radius=".12" color="#ffd18a" material="emissive:#ffb45e; emissiveIntensity:1.1"></a-sphere>
+      <a-sphere position="1 0 0" radius=".12" color="#ffd18a" material="emissive:#ffb45e; emissiveIntensity:1.1"></a-sphere>
+      <a-sphere position="0 0 -1" radius=".12" color="#ffd18a" material="emissive:#ffb45e; emissiveIntensity:1.1"></a-sphere>
+      <a-sphere position="0 0 1" radius=".12" color="#ffd18a" material="emissive:#ffb45e; emissiveIntensity:1.1"></a-sphere>
+      <a-light type="point" position="0 -.1 0" color="#ffcf91" intensity=".72" distance="9"></a-light>
+    </a-entity>
+    <!-- Crisp wall trim and small framed lodge artwork -->
+    <a-box position="0 .48 -8.62" width="18.1" height=".16" depth=".16" color="#4d301f"></a-box>
+    <a-box position="-8.82 .48 0" width=".16" height=".16" depth="17.5" color="#4d301f"></a-box>
+    <a-box position="8.82 .48 0" width=".16" height=".16" depth="17.5" color="#4d301f"></a-box>
+    <a-entity position="7.9 5.2 -8.48">
+      <a-box width="1.55" height="1.35" depth=".12" color="#593821"></a-box>
+      <a-box position="0 0 .075" width="1.34" height="1.14" depth=".025" color="#b28b5b"></a-box>
+      <a-plane position="0 0 .095" width="1.18" height=".98" color="#233f3b"></a-plane>
+      <a-cone position="0 -.03 .12" radius-bottom=".42" radius-top="0" height=".78" color="#477454"></a-cone>
+      <a-sphere position="0 .38 .15" radius=".12" color="#e8c98e"></a-sphere>
+    </a-entity>
+  </a-entity>
+
   <a-entity id="snow"></a-entity>
   <a-entity id="playerRig" position="0 0 0" arm-swing-locomotion>
     <a-camera id="camera" position="0 1.6 5.5" wasd-controls="acceleration: 25" look-controls>
@@ -370,8 +463,8 @@
     <a-entity id="leftHand" hand-controls="hand: left" raycaster="objects: .clickable; far: 2.2; showLine: false"></a-entity>
     <a-entity id="rightHand" hand-controls="hand: right" raycaster="objects: .clickable; far: 2.2; showLine: false"></a-entity>
   </a-entity>
-  <a-light type="ambient" color="#d9f2e4" intensity="1.25"></a-light>
-  <a-light type="point" position="0 6.5 0" color="#ffd39a" intensity="1.35" distance="20"></a-light>
+  <a-light type="ambient" color="#b8c9c0" intensity=".52"></a-light>
+  <a-light type="point" position="0 6.5 0" color="#ffd39a" intensity=".82" distance="20"></a-light>
   <a-light type="point" position="-7 4 -7" color="#a6ffb7" intensity=".5" distance="8"></a-light>
 </a-scene>
 <script>
