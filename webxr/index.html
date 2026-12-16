@@ -169,8 +169,8 @@
     <a-camera id="camera" position="0 1.6 5.5" wasd-controls="acceleration: 25" look-controls>
       <a-cursor color="#fff" fuse="false" raycaster="objects: .clickable"></a-cursor>
     </a-camera>
-    <a-entity id="leftHand" hand-controls="hand: left" laser-controls="hand: left" raycaster="objects: .clickable"></a-entity>
-    <a-entity id="rightHand" hand-controls="hand: right" laser-controls="hand: right" raycaster="objects: .clickable"></a-entity>
+    <a-entity id="leftHand" hand-controls="hand: left" laser-controls="hand: left" cursor="rayOrigin: entity; fuse: false" raycaster="objects: .clickable"></a-entity>
+    <a-entity id="rightHand" hand-controls="hand: right" laser-controls="hand: right" cursor="rayOrigin: entity; fuse: false" raycaster="objects: .clickable"></a-entity>
   </a-entity>
   <a-light type="ambient" color="#d9f2e4" intensity="1.25"></a-light>
   <a-light type="point" position="0 7 0" color="#ffdba0" intensity="1.1" distance="18"></a-light>
