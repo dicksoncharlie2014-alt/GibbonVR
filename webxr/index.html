@@ -27,7 +27,7 @@
   </style>
 </head>
 <body>
-<div id="panel"><strong>🦍 GibbonVR — Christmas Lobby</strong><p>Explore the lobby. Aim at the glowing buttons and click, or point your VR controller and press the trigger. This is a lobby prototype: room joining, purchases and live player scores are not connected yet.</p><button id="enter">Enter VR</button><p id="status">Loading lobby…</p></div>
+<div id="panel"><strong>🦍 GibbonVR — Christmas Lobby</strong><p>Explore the lobby. Use your Quest left thumbstick to walk; you do not need to touch the floor. Touch the physical screens and displays with your hands. This is a lobby prototype: multiplayer is not connected yet, so the leaderboard will stay empty rather than showing fake players.</p><button id="enter">Enter VR</button><p id="status">Loading lobby…</p></div>
 <div id="lobby-ui" role="dialog" aria-live="polite"><h2 id="ui-title">GibbonVR</h2><p id="ui-copy"></p><div class="actions" id="ui-actions"></div></div>
 <a-scene background="color: #10251d" renderer="antialias: true; colorManagement: true" vr-mode-ui="enabled: true">
   <a-sky color="#10251d"></a-sky>
@@ -76,13 +76,13 @@
     <a-text value="ROOM LEADERBOARD" position="0 1.43 .27" align="center" width="5.1" color="#ffe4a0"></a-text>
     <a-text value="PLAYER                         LEVEL" position="-1.8 .98 .27" width="4.3" color="#9bd6ad"></a-text>
     <a-box position="0 .67 .24" width="4.15" height=".38" depth=".025" color="#254337"></a-box>
-    <a-text value="01   JungleKing                    28" position="-1.95 .67 .28" width="4.5" color="#ffffff"></a-text>
-    <a-text value="02   BananaBuddy                 21" position="-1.95 .23 .27" width="4.5" color="#e7f0e7"></a-text>
-    <a-box position="0 -.19 .24" width="4.15" height=".38" depth=".025" color="#254337"></a-box>
-    <a-text value="03   SwingMaster                  17" position="-1.95 -.19 .28" width="4.5" color="#ffffff"></a-text>
-    <a-text value="04   SnowMonkey                  12" position="-1.95 -.63 .27" width="4.5" color="#e7f0e7"></a-text>
-    <a-text value="LEVELS ARE VISIBLE TO THIS ROOM" position="0 -1.12 .27" align="center" width="3.3" color="#b9d5c2"></a-text>
-    <a-text value="TOUCH BOARD FOR PLAYER OPTIONS" position="0 -1.43 .27" align="center" width="3.2" color="#ffe4a0"></a-text>
+    <a-text value="NO LIVE PLAYERS CONNECTED" position="0 .48 .28" align="center" width="3.8" color="#ffffff"></a-text>
+    
+    
+    
+    
+    <a-text value="REAL ROOM MEMBERS WILL APPEAR HERE" position="0 -.18 .27" align="center" width="3.2" color="#b9d5c2"></a-text>
+    <a-text value="WAITING FOR MULTIPLAYER CONNECTION" position="0 -.62 .27" align="center" width="3.2" color="#ffe4a0"></a-text>
     <a-box class="clickable action" data-action="leaderboard" position="0 0 .31" width="4.3" height="3.18" depth=".035" color="#ffffff" material="opacity:0; transparent:true"></a-box>
   </a-entity>
   <!-- WALK-IN COSMETICS SHOP: enter the room and browse physical display stands -->
@@ -260,12 +260,12 @@
   <a-sphere position="4.6 8.25 -8.1" radius=".13" color="#5aa9dc" emissive="#235d83"></a-sphere>
   <!-- Snow outside-style particles inside the lodge for festive atmosphere -->
   <a-entity id="snow"></a-entity>
-  <a-entity id="playerRig" position="0 0 0" hand-locomotion>
-    <a-camera id="camera" position="0 1.72 5.5" wasd-controls="acceleration: 25" look-controls>
+  <a-entity id="playerRig" position="0 0 0" thumbstick-locomotion>
+    <a-camera id="camera" position="0 1.6 5.5" wasd-controls="acceleration: 25" look-controls>
       <a-cursor color="#fff" fuse="false" raycaster="objects: .clickable"></a-cursor>
     </a-camera>
-    <a-entity id="leftHand" hand-controls="hand: left" raycaster="objects: .clickable; far: 2.2; showLine: false" hand-push="side: left"></a-entity>
-    <a-entity id="rightHand" hand-controls="hand: right" raycaster="objects: .clickable; far: 2.2; showLine: false" hand-push="side: right"></a-entity>
+    <a-entity id="leftHand" hand-controls="hand: left" raycaster="objects: .clickable; far: 2.2; showLine: false"></a-entity>
+    <a-entity id="rightHand" hand-controls="hand: right" raycaster="objects: .clickable; far: 2.2; showLine: false"></a-entity>
   </a-entity>
   <a-light type="ambient" color="#d9f2e4" intensity="1.25"></a-light>
   <a-light type="point" position="0 7 0" color="#ffdba0" intensity="1.1" distance="18"></a-light>
@@ -274,23 +274,33 @@
 <script>
 const scene=document.querySelector('a-scene'),status=document.querySelector('#status');
 
-// Thumbstick locomotion plus palm-push locomotion: push against the floor with either controller.
-AFRAME.registerComponent('hand-locomotion',{
-  init(){this.rig=this.el;this.last={};this.onStick=e=>{const d=e.detail||{},cam=document.querySelector('#camera');if(!cam)return;
-    const yaw=cam.object3D.rotation.y, speed=.11, x=d.x||0, y=d.y||0;
-    const dx=(-Math.sin(yaw)*y+Math.cos(yaw)*x)*speed, dz=(-Math.cos(yaw)*y-Math.sin(yaw)*x)*speed;
-    this.rig.object3D.position.x+=dx;this.rig.object3D.position.z+=dz;
-  };
-  ['leftHand','rightHand'].forEach(id=>{const h=document.querySelector('#'+id);if(h)h.addEventListener('thumbstickmoved',this.onStick);});
+// Reliable Quest locomotion: move with the LEFT thumbstick. No floor-touching or crouching required.
+AFRAME.registerComponent('thumbstick-locomotion',{
+  init(){
+    this.axes={x:0,y:0};
+    this.onStick=e=>{
+      const d=e.detail||{};
+      this.axes.x=Number.isFinite(d.x)?d.x:0;
+      this.axes.y=Number.isFinite(d.y)?d.y:0;
+    };
+    this.left=document.querySelector('#leftHand');
+    if(this.left)this.left.addEventListener('thumbstickmoved',this.onStick);
+    this.el.sceneEl.addEventListener('enter-vr',()=>{this.axes={x:0,y:0};});
   },
-  tick(){['leftHand','rightHand'].forEach(id=>{const hand=document.querySelector('#'+id);if(!hand||!hand.object3D)return;
-    const p=hand.object3D.position, old=this.last[id];this.last[id]={x:p.x,y:p.y,z:p.z};
-    if(old&&p.y<.48){const dx=p.x-old.x,dz=p.z-old.z;
-      if(Math.hypot(dx,dz)>.002){this.rig.object3D.position.x-=dx*.92;this.rig.object3D.position.z-=dz*.92;}
-    }
-  });}
+  tick(time,delta){
+    const cam=document.querySelector('#camera');
+    if(!cam||!delta)return;
+    let x=this.axes.x,y=this.axes.y;
+    const magnitude=Math.hypot(x,y);
+    if(magnitude<.16)return;
+    if(magnitude>1){x/=magnitude;y/=magnitude;}
+    const yaw=cam.object3D.rotation.y;
+    const distance=3.0*Math.min(delta,50)/1000;
+    this.el.object3D.position.x+=(-Math.sin(yaw)*y+Math.cos(yaw)*x)*distance;
+    this.el.object3D.position.z+=(-Math.cos(yaw)*y-Math.sin(yaw)*x)*distance;
+  },
+  remove(){if(this.left)this.left.removeEventListener('thumbstickmoved',this.onStick);}
 });
-AFRAME.registerComponent('hand-push',{});
 
 const dialog=document.querySelector('#lobby-ui'),title=document.querySelector('#ui-title'),copy=document.querySelector('#ui-copy'),actions=document.querySelector('#ui-actions');
 let coins=1000,selectedCosmetics=[];
@@ -317,8 +327,8 @@ function showComputer(){showPanel('LOBBY COMPUTER','A proper hub terminal: join 
  button('Back',showComputer,true)])),
  button('Daily Quests',()=>showPanel('DAILY QUESTS','TODAY’S CHALLENGES\\n• Play one round  —  100 XP\\n• Visit the cosmetic cabin  —  50 XP\\n• Play with a friend  —  150 XP\\n\\nQuest rewards are preview-only; progress is not saved.',[button('Back',showComputer,true)])),
  button('Close',closePanel,true)]);}
-function showLeaderboard(){showPanel('ROOM LEADERBOARD','Players in this room • Levels are visible to everyone. Select a player to open social options.',[
- ...['JungleKing  •  Level 28','BananaBuddy  •  Level 21','SwingMaster  •  Level 17','SnowMonkey  •  Level 12'].map(player=>button(player,()=>showPanel(player,'Player options (demo only).',[button('Mute Player',()=>showPanel('PLAYER MUTED','Mute is a visual demo only; voice chat is not connected.',[button('Back',showLeaderboard,true)])),button('Report Player',()=>showPanel('REPORT PLAYER','Reporting will be connected when multiplayer moderation is implemented.',[button('Back',showLeaderboard,true)])),button('Back',showLeaderboard,true)]))),
+function showLeaderboard(){showPanel('ROOM LEADERBOARD','No real players are connected. This board will only list actual members returned by the multiplayer server. GibbonVR will not fill it with made-up names or scores.',[
+ button('Refresh Players',()=>showPanel('NO SERVER CONNECTION','Live player data is not available yet. The leaderboard stays empty until real multiplayer is connected.',[button('Back',showLeaderboard,true)])),
  button('Close',closePanel,true)]);}
 function showModes(){showPanel('CHOOSE A GAME MODE','Pick the kind of session your group wants. These are selectable previews; matchmaking and round logic are not connected yet.',[
  ...['Regular','Mines','Just Chilling','Monsters in the School','Be the Monster','Sandbox','Don’t Splash'].map(mode=>button(mode,()=>showPanel(mode.toUpperCase(),'Selected '+mode+'. GibbonVR will use original school-themed maps, objectives and creatures. Starting a live match is not connected yet.',[button('Back',showModes,true),button('Close',closePanel,true)]))),
