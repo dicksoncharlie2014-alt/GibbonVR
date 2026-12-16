@@ -13,7 +13,7 @@ if not os.path.isfile(fbx):
 
 bpy.ops.object.select_all(action="SELECT")
 bpy.ops.object.delete(use_global=False)
-bpy.ops.import_scene.fbx(filepath=fbx, automatic_bone_orientation=False)
+bpy.ops.import_scene.fbx(filepath=fbx)
 
 # Preserve FBX materials where present and pack external image references.
 for material in bpy.data.materials:
