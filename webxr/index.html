@@ -27,7 +27,7 @@
   </style>
 </head>
 <body>
-<div id="panel"><strong>🦍 GibbonVR — Christmas Lobby</strong><p>Explore the lobby. Use your Quest left thumbstick to walk; you do not need to touch the floor. Touch the physical screens and displays with your hands. This is a lobby prototype: multiplayer is not connected yet, so the leaderboard will stay empty rather than showing fake players.</p><button id="enter">Enter VR</button><p id="status">Loading lobby…</p></div>
+<div id="panel"><strong>🦍 GibbonVR — Christmas Lobby</strong><p>Explore the lobby. Swing your tracked hands to move; you do not need to crouch or touch the floor. The thumbstick is available as a fallback. Touch physical screens and displays with your hands. This is a lobby prototype: multiplayer is not connected yet, so the leaderboard will stay empty rather than showing fake players.</p><button id="enter">Enter VR</button><p id="status">Loading lobby…</p></div>
 <div id="lobby-ui" role="dialog" aria-live="polite"><h2 id="ui-title">GibbonVR</h2><p id="ui-copy"></p><div class="actions" id="ui-actions"></div></div>
 <a-scene background="color: #10251d" renderer="antialias: true; colorManagement: true" vr-mode-ui="enabled: true">
   <a-sky color="#10251d"></a-sky>
@@ -260,7 +260,7 @@
   <a-sphere position="4.6 8.25 -8.1" radius=".13" color="#5aa9dc" emissive="#235d83"></a-sphere>
   <!-- Snow outside-style particles inside the lodge for festive atmosphere -->
   <a-entity id="snow"></a-entity>
-  <a-entity id="playerRig" position="0 0 0" thumbstick-locomotion>
+  <a-entity id="playerRig" position="0 0 0" arm-swing-locomotion>
     <a-camera id="camera" position="0 1.6 5.5" wasd-controls="acceleration: 25" look-controls>
       <a-cursor color="#fff" fuse="false" raycaster="objects: .clickable"></a-cursor>
     </a-camera>
@@ -275,9 +275,13 @@
 const scene=document.querySelector('a-scene'),status=document.querySelector('#status');
 
 // Reliable Quest locomotion: move with the LEFT thumbstick. No floor-touching or crouching required.
-AFRAME.registerComponent('thumbstick-locomotion',{
+// Hybrid locomotion: swing tracked hands at waist/chest height to move; thumbstick remains a fallback.
+// Virtual arm reach means the player does not have to crouch down or touch the floor.
+AFRAME.registerComponent('arm-swing-locomotion',{
   init(){
     this.axes={x:0,y:0};
+    this.previous={};
+    this.hands=['leftHand','rightHand'].map(id=>document.querySelector('#'+id)).filter(Boolean);
     this.onStick=e=>{
       const d=e.detail||{};
       this.axes.x=Number.isFinite(d.x)?d.x:0;
@@ -285,11 +289,32 @@ AFRAME.registerComponent('thumbstick-locomotion',{
     };
     this.left=document.querySelector('#leftHand');
     if(this.left)this.left.addEventListener('thumbstickmoved',this.onStick);
-    this.el.sceneEl.addEventListener('enter-vr',()=>{this.axes={x:0,y:0};});
+    this.el.sceneEl.addEventListener('enter-vr',()=>{this.axes={x:0,y:0};this.previous={};});
   },
   tick(time,delta){
     const cam=document.querySelector('#camera');
     if(!cam||!delta)return;
+    let pushX=0,pushZ=0,armMoved=false;
+    this.hands.forEach((hand,index)=>{
+      if(!hand.object3D)return;
+      const p=hand.object3D.position,old=this.previous[index];
+      this.previous[index]={x:p.x,y:p.y,z:p.z};
+      // Controllers around waist/chest height are treated as being within virtual floor reach.
+      if(old&&p.y>.12&&p.y<1.4){
+        const dx=p.x-old.x,dz=p.z-old.z,travel=Math.hypot(dx,dz);
+        if(travel>.0018&&travel<.22){
+          pushX-=dx*2.15;
+          pushZ-=dz*2.15;
+          armMoved=true;
+        }
+      }
+    });
+    if(armMoved){
+      this.el.object3D.position.x+=pushX;
+      this.el.object3D.position.z+=pushZ;
+      return;
+    }
+    // Fallback for users who prefer thumbstick movement.
     let x=this.axes.x,y=this.axes.y;
     const magnitude=Math.hypot(x,y);
     if(magnitude<.16)return;
