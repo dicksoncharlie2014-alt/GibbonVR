@@ -544,13 +544,29 @@ try{Object.assign(GIBBON_SETTINGS,JSON.parse(localStorage.getItem('gibbonvr-sett
 const sessionStarted=performance.now();
 let sessionDistance=0,handPushes=0;
 function saveSettings(){try{localStorage.setItem('gibbonvr-settings',JSON.stringify(GIBBON_SETTINGS));}catch(e){}}
-function showFieldGuide(){showPanel('GIBBONVR FIELD GUIDE','WELCOME TO THE LODGE\\n\\nMOVE: Use your Quest thumbstick or swing your hands at waist/chest height. No floor touching required.\\n\\nINTERACT: Reach out and squeeze the controller trigger on a screen or display. No laser pointer is used.\\n\\nSHOP: Visit the walk-in Cosmetic Cabin and touch a display to preview items.\\n\\nMODES: Regular, Mines, Just Chilling, Monsters in the School, Be the Monster, Don’t Splash and Sandbox are selectable previews.\\n\\nWINTER HUNT: Find five glowing crystals around the lodge for 100 demo coins.\\n\\nONLINE: Public rooms, parties, voice chat, matchmaking and saved progression are not connected yet.',[button('Back to Computer',showComputer,true),button('Close',closePanel,true)]);}
+function showFieldGuide(){showPanel('GIBBONVR FIELD GUIDE',`WELCOME TO THE LODGE
+
+MOVE: Use your Quest thumbstick or swing your hands at waist/chest height. No floor touching required.
+
+INTERACT: Reach out and squeeze the controller trigger on a screen or display. No laser pointer is used.
+
+SHOP: Visit the walk-in Cosmetic Cabin and touch a display to preview items.
+
+MODES: Regular, Mines, Just Chilling, Monsters in the School, Be the Monster, Don’t Splash and Sandbox are selectable previews.
+
+WINTER HUNT: Find five glowing crystals around the lodge for 100 demo coins.
+
+ONLINE: Public rooms, parties, voice chat, matchmaking and saved progression are not connected yet.`,[button('Back to Computer',showComputer,true),button('Close',closePanel,true)]);}
 function showPlayerSettings(){showPanel('PLAYER SETTINGS','Movement speed: '+GIBBON_SETTINGS.moveSpeed.toFixed(1)+' • Saved on this browser only.',[
  button('Slower',()=>{GIBBON_SETTINGS.moveSpeed=Math.max(1.5,GIBBON_SETTINGS.moveSpeed-.5);saveSettings();showPlayerSettings();}),
  button('Faster',()=>{GIBBON_SETTINGS.moveSpeed=Math.min(5,GIBBON_SETTINGS.moveSpeed+.5);saveSettings();showPlayerSettings();}),
  button('Reset Settings',()=>{GIBBON_SETTINGS.moveSpeed=3;GIBBON_SETTINGS.swingStrength=2.15;saveSettings();showPlayerSettings();}),
  button('Back',showComputer,true),button('Close',closePanel,true)]);}
-function showSessionStats(){const seconds=Math.max(0,Math.floor((performance.now()-sessionStarted)/1000));const mins=Math.floor(seconds/60),secs=seconds%60;showPanel('SESSION STATS','This visit: '+mins+'m '+secs+'s\\nHand-push movement events: '+handPushes+'\\nApproximate movement distance: '+sessionDistance.toFixed(1)+'m\\n\\nStats are stored for this open session only. They are not uploaded.',[button('Refresh',showSessionStats),button('Back',showComputer,true),button('Close',closePanel,true)]);}
+function showSessionStats(){const seconds=Math.max(0,Math.floor((performance.now()-sessionStarted)/1000));const mins=Math.floor(seconds/60),secs=seconds%60;showPanel('SESSION STATS',`This visit: ${mins}m ${secs}s
+Hand-push movement events: ${handPushes}
+Approximate movement distance: ${sessionDistance.toFixed(1)}m
+
+Stats are stored for this open session only. They are not uploaded.`,[button('Refresh',showSessionStats),button('Back',showComputer,true),button('Close',closePanel,true)]);}
 function applyFurColour(hex){const avatar=document.querySelector('#mymoonkeAvatar');if(!avatar)return;const apply=()=>{const root=avatar.getObject3D('mesh');if(!root)return;root.traverse(node=>{if(node.isMesh&&node.material){const mats=Array.isArray(node.material)?node.material:[node.material];mats.forEach(mat=>{if(mat.color)mat.color.set(hex);});}});};if(avatar.getObject3D('mesh'))apply();else avatar.addEventListener('model-loaded',apply,{once:true});}
 let coins=1000,selectedCosmetics=[];
 let winterHuntFound=0,winterHuntRewarded=false;
@@ -651,6 +667,9 @@ function addSnow(){
   root.appendChild(flake);
  }
 }
+const avatarModel=document.querySelector('#mymoonkeAvatar');
+avatarModel.addEventListener('model-loaded',()=>{status.textContent='Winter Lodge ready — MyMoonke avatar loaded.';});
+avatarModel.addEventListener('model-error',()=>{status.textContent='Winter Lodge ready, but the avatar model could not load.';});
 scene.addEventListener('loaded',()=>{addSnow();addWinterHunt();status.textContent='Winter Lodge ready. Desktop: WASD + mouse. VR: use the thumbstick or swing your arms to move; no floor-touching required. Reach out and touch the computer or leaderboard with your hand and squeeze trigger. No laser pointers.';});
 scene.addEventListener('enter-vr',()=>{status.textContent='Welcome to the GibbonVR Winter Lodge!';document.querySelector('#panel').style.opacity='.7';});
 scene.addEventListener('exit-vr',()=>{document.querySelector('#panel').style.opacity='1';});
