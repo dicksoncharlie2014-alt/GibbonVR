@@ -1,0 +1,42 @@
+name: Import player model
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-model:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Extract model and textures
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f "Assets/GibbonVR/Models/MyMoonke.fbx" ]; then
+            echo "Model already imported; nothing to do."
+            exit 0
+          fi
+          mkdir -p /tmp/gibbon-model
+          unzip -q "gorilla-tag-fan-game-player-model-rigged.zip" -d /tmp/gibbon-model
+          test -f /tmp/gibbon-model/source/MyMoonke.fbx
+          mkdir -p Assets/GibbonVR/Models
+          cp /tmp/gibbon-model/source/MyMoonke.fbx Assets/GibbonVR/Models/
+          mkdir -p Assets/GibbonVR/Textures
+          cp /tmp/gibbon-model/textures/* Assets/GibbonVR/Textures/
+          git add Assets/GibbonVR/Models Assets/GibbonVR/Textures
+          if git diff --cached --quiet; then
+            echo "No extracted asset changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Import player model and textures"
+          git push
